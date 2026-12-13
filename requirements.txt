@@ -1,5 +1,5 @@
 git+https://github.com/openai/whisper.git
 auto-editor
-scenedetect[opencv]
+scenedetect
 pysubs2
 earshot @ git+https://github.com/Leonxlnx/earshot
