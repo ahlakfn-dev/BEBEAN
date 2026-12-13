@@ -1,0 +1,1 @@
+{"text": "lang", "segments": [{"id": 0, "seek": 0, "start": 0.0, "end": 0.88, "text": "lang", "tokens": [50365, 25241, 51680], "temperature": 1.0, "avg_logprob": -5.507547855377197, "compression_ratio": 0.3333333333333333, "no_speech_prob": 5.553993376317123e-10, "words": [{"word": "lang", "start": 0.0, "end": 0.88, "probability": 1.9976978364866227e-05}]}], "language": "ko"}
