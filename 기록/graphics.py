@@ -25,6 +25,10 @@ STAMPS=[(0.3,3.6,'오후 4:27',''),(4.4,9.1,'미션','오후 12시~6시 · 카�
  (136.2,139.6,'오후 2:41','전화 상담'),(172.94,176.5,'오후 2:55','세 번째 카페'),
  (211.78,213.9,'오후 3:14','네 번째 · 행집'),(232.73,236.3,'오후 4:06','다섯 번째 · 레온'),
  (253.82,257.4,'오후 5:08','여섯 번째 카페')]
+# 말만 이어지는 긴 구간에 끼워 넣는 장면(소리는 그대로, 화면만 바꿈): (시작초, 끝초, 파일)
+import os
+KD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'끼움')
+CUTAWAYS=[(20.12,26.22,'0007.mp4'),(56.59,63.0,'0032.mp4'),(199.6,203.3,'0041.mp4')]
 HX,HY,HH=48,952,64; SY=HY-12-64; SUBCY=984
 ease=lambda x:1-(1-min(1,max(0,x)))**3
 def hud(fill):
@@ -103,6 +107,11 @@ if __name__=='__main__':
         if fi<N:
             ok,fr=cap.read()
             if not ok: fr=np.zeros((H,W,3),np.uint8)
+            for a_,b_,fn in CUTAWAYS:
+                if round(a_*FPS)<=fi<round(b_*FPS):
+                    if fn not in _c: _c[fn]=cv2.VideoCapture(os.path.join(KD,fn)); _c[fn].set(1,max(0,fi-round(a_*FPS)))
+                    ok2,k=_c[fn].read()
+                    if ok2: fr=k
             for name,im,x,y,a in elements(fi,subs,N): blend(fr,im,x,y,a)
         else: fr=endcard(fi-N)
         ff.stdin.write(np.ascontiguousarray(fr).tobytes())
