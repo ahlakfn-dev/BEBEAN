@@ -6,3 +6,4 @@
 - 자르기, 합치기, 자막 입히기는 ffmpeg로 한다.
 - 결과물은 mp4로 만든다.
 - 설명은 항상 한국어로 쉽게 한다.
+- 작업을 시작할 때 https://github.com/browser-use/video-use 를 내려받아 install.md대로 설치하고 스킬로 등록한다. 그다음 SKILL.md와 helpers 폴더를 읽고 그 방식대로 영상을 편집한다.
