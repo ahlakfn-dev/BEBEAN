@@ -29,7 +29,9 @@ STAMPS=[(0.3,3.6,'오후 4:27',''),(4.4,9.1,'미션','오후 12시~6시 · 카�
 import os
 KD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'끼움')
 CUTAWAYS=[(20.12,26.22,'0007.mp4'),(56.59,63.0,'0032.mp4'),(199.6,203.3,'0041.mp4')]
-HX,HY,HH=48,952,64; SY=HY-12-64; SUBCY=984
+HX,HY,HH=48,952,64; SY=HY-12-64; SUBCY=984; SUBF=50
+# 세로 쇼츠 등 다른 판은 설정 파일(GFX_CFG)로 위 값을 바꾼다
+if os.environ.get('GFX_CFG'): globals().update(json.load(open(os.environ['GFX_CFG'])))
 ease=lambda x:1-(1-min(1,max(0,x)))**3
 def hud(fill):
     # fill: 점 10개의 채움 정도(0~1.3). 1보다 크면 '톡' 커지는 중
@@ -68,12 +70,12 @@ def elements(fi,subs,N):
             out.append(('stamp',im,int(HX-24*(1-k)),SY,k))
     for a,b,c in subs:
         if a<=fi<b:
-            im=cached(('c',c),lambda:label([(c,'SemiBold',50)],h=78,pad=28))
-            out.append(('sub',im,(W-im.shape[1])//2,SUBCY-39,1.0))
+            im=cached(('c',c),lambda:label([(c,'SemiBold',SUBF)],h=int(SUBF*1.56),pad=28))
+            out.append(('sub',im,(W-im.shape[1])//2,SUBCY-int(SUBF*0.78),1.0))
     return out
 def endcard(k):
     # 끝 화면: 흰 바탕에 점 10개 중 6개가 차례로 채워지고, 결과 글이 뜬다. k=끝 화면 안의 프레임 번호
-    im=Image.new('RGB',(W*SS,H*SS),(255,255,255)); d=ImageDraw.Draw(im); r,sp=30,104; x0=W/2-sp*4.5; cy=400
+    im=Image.new('RGB',(W*SS,H*SS),(255,255,255)); d=ImageDraw.Draw(im); r=30; sp=min(104,(W-140)/9.5); x0=W/2-sp*4.5; cy=H/2-140
     for i in range(10):
         cx=(x0+sp*i)*SS
         d.ellipse((cx-r*SS,cy*SS-r*SS,cx+r*SS,cy*SS+r*SS),outline=(0,0,0),width=4*SS)
@@ -85,8 +87,8 @@ def endcard(k):
     e=ease((k-52)/10)
     if k>=52:
         g=int(255*(1-e)); off=(1-e)*16*SS
-        d.text((W*SS/2,590*SS+off),'10곳 중 6곳',font=F('Bold',140),fill=(g,g,g),anchor='mm')
-        d.text((W*SS/2,730*SS+off),'오후 6시 · 미션 실패',font=F('Medium',46),fill=(g,g,g),anchor='mm')
+        d.text((W*SS/2,(H/2+50)*SS+off),'10곳 중 6곳',font=F('Bold',140),fill=(g,g,g),anchor='mm')
+        d.text((W*SS/2,(H/2+190)*SS+off),'오후 6시 · 미션 실패',font=F('Medium',46),fill=(g,g,g),anchor='mm')
     return np.asarray(im.resize((W,H),Image.LANCZOS))[:,:,::-1]
 def blend(fr,im,x,y,a):
     h,w=im.shape[:2]; x0,y0=max(0,x),max(0,y); x1,y1=min(W,x+w),min(H,y+h)
