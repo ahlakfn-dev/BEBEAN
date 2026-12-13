@@ -1,0 +1,7 @@
+{"sounds":[
+ {"name":"pop","want":"a short low thump when a dot appears","sound":"thump/door","n":2},
+ {"name":"tick","want":"a bright dry tick","sound":"tick/key"},
+ {"name":"swish","want":"a quick swish","sound":"flick/thin"},
+ {"name":"count","want":"a soft ui tick","sound":"tick/key","events":6,"dur":1.2},
+ {"name":"end","want":"a heavy bag dropped, low","sound":"logo/bag"}
+]}

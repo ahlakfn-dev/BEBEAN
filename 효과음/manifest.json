@@ -1,0 +1,106 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "pop_1",
+   "file": "pop_1.wav",
+   "files": [
+    "pop_1.wav"
+   ],
+   "sound": "thump/door",
+   "dur_s": 0.205,
+   "lufs_max": -22.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "pop_2",
+   "file": "pop_2.wav",
+   "files": [
+    "pop_2.wav"
+   ],
+   "sound": "thump/door",
+   "dur_s": 0.204,
+   "lufs_max": -24.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "tick",
+   "file": "tick.wav",
+   "files": [
+    "tick.wav"
+   ],
+   "sound": "tick/key",
+   "dur_s": 0.07,
+   "lufs_max": -20.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "swish",
+   "file": "swish.wav",
+   "files": [
+    "swish.wav"
+   ],
+   "sound": "flick/thin",
+   "dur_s": 0.217,
+   "lufs_max": -18.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 5,
+    "recording": "recording 1 of 5"
+   }
+  },
+  {
+   "name": "count",
+   "file": "count.wav",
+   "files": [
+    "count.wav"
+   ],
+   "sound": "tick/key",
+   "dur_s": 1.2,
+   "lufs_max": -15.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "end",
+   "file": "end.wav",
+   "files": [
+    "end.wav"
+   ],
+   "sound": "logo/bag",
+   "dur_s": 0.501,
+   "lufs_max": -20.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  }
+ ]
+}
