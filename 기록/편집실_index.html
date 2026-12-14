@@ -87,6 +87,7 @@ ol.req li{cursor:pointer} ol.req li:hover{color:var(--accent)}
 .seg.rm{background:var(--cut-soft)}
 .seg.rm .th{opacity:.35}
 .seg.rm .lb{color:var(--cut);text-decoration:line-through}
+.tl.split .seg{cursor:col-resize}
 .seg.user{border-left:2px dashed var(--accent)}
 .sub{background:var(--sub)}
 .sub.chg{outline:1px dashed var(--note)}
@@ -153,6 +154,7 @@ canvas#wave{position:absolute;left:0;top:0;height:100%}
 </div>
 
 <div class="tools">
+  <div class="seg2" role="group" aria-label="누르기 방식"><button id="mSel" title="A" aria-pressed="true">선택</button><button id="mSplit" title="B" aria-pressed="false">분할</button></div>
   <button id="btnSplit" title="Ctrl+B">재생 위치에서 자르기</button>
   <button id="btnDel" class="danger" title="Delete">선택한 것 지우기</button>
   <button id="btnRestore">되살리기</button>
@@ -317,10 +319,12 @@ function renderInspector(){
       <div class="row"><button id="iDel" class="danger">메모 지우기</button></div>`;
     $('iTxt').oninput=e=>{n.text=e.target.value;save();renderReq();};$('iTxt').onblur=()=>render();
     $('iDel').onclick=()=>commit(()=>{S.notes.splice(sel.i,1);sel=null;});return;}
-  const K=[['Space','재생 / 멈춤'],['Ctrl+B','재생 위치에서 자르기'],['Q','재생 위치 왼쪽 지우기'],['W','재생 위치 오른쪽 지우기'],['Delete · Backspace','선택한 것 지우기'],
-    ['Ctrl+Z','되돌리기'],['Ctrl+Shift+Z','다시 하기'],['← · →','한 장(프레임)씩 이동'],['↑ · ↓','앞 · 뒤 컷 자리로 이동'],['Home · End','맨 처음 · 맨 끝'],
-    ['Ctrl++ · Ctrl+−','타임라인 확대 · 축소'],['Shift+Z','타임라인 전체 보기'],['I · O','구간 시작 · 끝 잡기'],['M','재생 위치에 메모(표시) 남기기']];
-  el.innerHTML=showKeys?`<h2>단축키 (캡컷 기본값과 같게 · 맥은 Ctrl 대신 ⌘)</h2><div class="keys">${K.map(k=>`<span>${k[0].split(' · ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</span><span>${k[1]}</span>`).join('')}</div>`
+  const K=[['Ctrl+B','분할 (재생 위치에서 자르기)'],['Ctrl+Shift+B','모두 분할'],['A','선택 모드'],['B','분할 모드 (누른 자리에서 잘림)'],['[ · ]','재생 위치 왼쪽 · 오른쪽 전부 잡기'],
+    ['Q · W','왼쪽 삭제 · 오른쪽 삭제'],['J · K · L','거꾸로 재생 · 멈춤 · 재생(누를수록 빠르게)'],['Ctrl++ · Ctrl+−','확대 · 축소'],['Ctrl+스크롤','확대/축소'],['Alt+스크롤','왼쪽/오른쪽 이동'],
+    ['V','조각 끄기/켜기 (지움 ↔ 되살림)'],['M · Alt+M','마커(메모) 추가'],['Shift+M · Alt+Shift+M','다음 · 이전 마커로'],['← · →','이전 · 다음 프레임'],['Shift+← · Shift+→','여러 프레임(10장) 이동'],
+    ['1 · 2','조각의 처음 · 마지막 프레임으로'],['↑ · ↓','이전 · 다음 컷 포인트'],['I · O','인 · 아웃 포인트'],['Shift+X','조각만큼 구간 잡기'],['Alt+X','구간 풀기'],['Shift+Z','타임라인에 맞게 크기 조정'],
+    ['Space','재생 / 멈춤'],['Delete','선택한 것 지우기'],['Ctrl+Z · Ctrl+Shift+Z','되돌리기 · 다시 하기']];
+  el.innerHTML=showKeys?`<h2>단축키 (보내 주신 캡컷 「타임 라인」 목록 기준)</h2><div class="keys">${K.map(k=>`<span>${k[0].split(' · ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</span><span>${k[1]}</span>`).join('')}</div>`
   :`<h2>이렇게 써요</h2>
     <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
     <li>타임라인에서 <b>영상 조각</b>이나 <b>자막</b>을 누르면 여기서 고칠 수 있어요.</li>
@@ -338,7 +342,7 @@ function renderReq(){const r=requests(),ol=$('reqList');$('reqCount').textConten
 /* ── 끌기: 조각 끝·자막·눈금 ── */
 const tAt=e=>Math.max(0,Math.min(T,(e.clientX-tl.getBoundingClientRect().left)/pps));
 function drag(e,move,up){e.preventDefault();const m=ev=>move(ev),u=ev=>{window.removeEventListener('pointermove',m);window.removeEventListener('pointerup',u);up&&up(ev);};window.addEventListener('pointermove',m);window.addEventListener('pointerup',u);}
-function segDown(e,g){e.stopPropagation();const h=e.target.dataset.h;const was=sel&&sel.type==='seg'&&Math.abs(sel.a-g.a)<.002;
+function segDown(e,g){e.stopPropagation();if(mode==='split'){const t=tAt(e);seek(t);commit(()=>{addSplit(t);sel={type:'seg',a:+t.toFixed(3)};range=null;});return;}const h=e.target.dataset.h;const was=sel&&sel.type==='seg'&&Math.abs(sel.a-g.a)<.002;
   sel={type:'seg',a:g.a};range=null;
   if(h&&was&&!g.rm){const el=e.currentTarget;let t=h==='l'?g.a:g.b;
     drag(e,ev=>{t=Math.max(g.a,Math.min(g.b,tAt(ev)));if(h==='l'){el.style.left=X(t)+'px';el.style.width=X(g.b)-X(t)+'px';}else el.style.width=X(t)-X(g.a)+'px';seekSoft(t);},
@@ -358,20 +362,24 @@ $('ruler').addEventListener('pointerdown',e=>{const t0=tAt(e);let moved=false;se
 tl.addEventListener('pointerdown',e=>{if(e.target===tl||e.target.classList.contains('trk')||e.target.id==='wave'){sel=null;range=null;seek(tAt(e));render();}});
 
 /* ── 재생 ── */
-let playUntil=null;
+let playUntil=null,mode='select',rev=0,revT=0;
+const setMode=m=>{mode=m;tl.classList.toggle('split',m==='split');$('mSel').setAttribute('aria-pressed',m!=='split');$('mSplit').setAttribute('aria-pressed',m==='split');};
+const stopShuttle=()=>{rev=0;v.playbackRate=1;};
+const shuttle=d=>{if(d===0){stopShuttle();v.pause();return;}if(d>0){rev=0;v.playbackRate=v.paused?1:Math.min(4,v.playbackRate*2);v.play().catch(()=>{});}else{v.pause();v.playbackRate=1;rev=rev?Math.min(4,rev*2):1;revT=performance.now();}};
 const seek=t=>{v.currentTime=Math.max(0,Math.min(T-.01,t));updatePlayhead();updateOverlay();};
 let softT=0;const seekSoft=t=>{const n=performance.now();if(n-softT>80){softT=n;seek(t);}};
 function updatePlayhead(){const t=v.currentTime;$('playEl').style.left=X(t)+'px';$('tCur').textContent=fmt(t);}
 function updateOverlay(){const t=v.currentTime;const s=S.subs.find(x=>!x.del&&t>=x.s&&t<x.e);const o=$('ovSub');if(s){o.hidden=false;o.textContent=s.t;}else o.hidden=true;
   const n=t<D.cold?5:D.arr.filter(a=>t>=a+.2).length;$('ovHud').textContent='●'.repeat(n)+'○'.repeat(10-n)+' '+n+'/10';
   $('ovCut').style.display=removedAt(t)?'flex':'none';}
-function loop(){if(!v.paused){const t=v.currentTime;if($('chkSkip').checked){const r=removedAt(t);if(r){if(r[1]>=T-.05)v.pause();else v.currentTime=r[1]+.001;}}
+function loop(){if(rev){const n=performance.now();if(n-revT>90){const t=v.currentTime-(n-revT)/1000*rev;revT=n;if(t<=0){rev=0;seek(0);}else seek(t);const x=X(t);if(x<scroll.scrollLeft)scroll.scrollLeft=Math.max(0,x-scroll.clientWidth+80);}}
+  if(!v.paused){const t=v.currentTime;if($('chkSkip').checked){const r=removedAt(t);if(r){if(r[1]>=T-.05)v.pause();else v.currentTime=r[1]+.001;}}
     if(playUntil!==null&&t>=playUntil){v.pause();playUntil=null;}
     updatePlayhead();updateOverlay();const x=X(t),sl=scroll.scrollLeft,w=scroll.clientWidth;if(x>sl+w-60||x<sl)scroll.scrollLeft=x-80;}
   requestAnimationFrame(loop);}
 v.addEventListener('play',()=>$('btnPlay').textContent='멈춤');v.addEventListener('pause',()=>$('btnPlay').textContent='재생');
 v.addEventListener('seeked',()=>{updatePlayhead();updateOverlay();});
-const toggle=()=>{if(v.paused){playUntil=null;v.play().catch(()=>{});}else v.pause();};
+const toggle=()=>{if(rev){stopShuttle();return;}v.playbackRate=1;if(v.paused){playUntil=null;v.play().catch(()=>{});}else v.pause();};
 $('btnPlay').onclick=toggle;$('btnBack').onclick=()=>{v.pause();seek(v.currentTime-FR);};$('btnFwd').onclick=()=>{v.pause();seek(v.currentTime+FR);};
 
 /* ── 도구 ── */
@@ -383,17 +391,22 @@ const segAtPlay=()=>{const t=v.currentTime;if(sel&&sel.type==='seg'){const g=seg
 const doDelSide=left=>{const g=segAtPlay(),t=v.currentTime;if(!g||g.rm)return;if(left){if(t-g.a<.03)return;commit(()=>{addRemoved(g.a,t);sel={type:'seg',a:+t.toFixed(3)};range=null;});}else{if(g.b-t<.03)return;commit(()=>{addRemoved(t,g.b);sel={type:'seg',a:g.a};range=null;});}};
 const jumpCut=dir=>{const b=bounds(),t=v.currentTime;const x=dir>0?b.find(y=>y>t+.02):[...b].reverse().find(y=>y<t-.02);if(x!==undefined){v.pause();seek(x);}};
 const markRange=isIn=>{const t=v.currentTime;if(isIn)range={a:t,b:range&&range.b>t?range.b:Math.min(T,t+1)};else range={a:range&&range.a<t?range.a:Math.max(0,t-1),b:t};sel={type:'range'};render();};
+const jumpNote=dir=>{const t=v.currentTime,a=S.notes.map(n=>n.a).sort((x,y)=>x-y);const x=dir>0?a.find(y=>y>t+.02):a.reverse().find(y=>y<t-.02);if(x!==undefined){v.pause();seek(x);}};
+const toggleSeg=()=>{const g=segAtPlay();if(!g)return;commit(()=>{g.rm?subRemoved(g.a,g.b):addRemoved(g.a,g.b);sel={type:'seg',a:g.a};});};
+const clipEdge=first=>{const g=segAtPlay();if(g){v.pause();seek(first?g.a:g.b-FR);}};
+const setRange=(a,b)=>{if(b-a<.02)return;range={a,b};sel={type:'range'};render();};
 const doRestore=()=>{if(!sel)return;if(sel.type==='seg'){const g=segs().find(x=>Math.abs(x.a-sel.a)<.002);if(g)commit(()=>subRemoved(g.a,g.b));}else if(sel.type==='sub')commit(()=>{S.subs[sel.id].del=false;});};
 const doNote=()=>{if(range)return addNote(range.a,range.b);if(sel&&sel.type==='seg'){const g=segs().find(x=>Math.abs(x.a-sel.a)<.002);if(g)return addNote(g.a,g.b);}
   if(sel&&sel.type==='sub'){const s=S.subs[sel.id];return addNote(s.s,s.e);}const t=v.currentTime;addNote(t,Math.min(T,t+2));};
 const undo=()=>{if(!hist.length)return;redo.push(JSON.stringify(S));S=JSON.parse(hist.pop());sel=null;save();render();};
 const redoF=()=>{if(!redo.length)return;hist.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel=null;save();render();};
 $('btnDelL').onclick=()=>doDelSide(true);$('btnDelR').onclick=()=>doDelSide(false);$('btnKeys').onclick=()=>{showKeys=!showKeys;sel=null;range=null;render();};$('pLong').onclick=()=>load('long');$('pShort').onclick=()=>load('short');
+$('mSel').onclick=()=>setMode('select');$('mSplit').onclick=()=>setMode('split');
 $('btnSplit').onclick=doSplit;$('btnDel').onclick=doDelete;$('btnRestore').onclick=doRestore;$('btnNote').onclick=doNote;$('btnUndo').onclick=undo;$('btnRedo').onclick=redoF;
 let resetArm=0;$('btnReset').onclick=e=>{const n=Date.now();if(n-resetArm<4000){commit(()=>{S=fresh();sel=null;range=null;});e.target.textContent='처음 상태로';resetArm=0;}else{resetArm=n;e.target.textContent='한 번 더 누르면 모두 되돌려요';setTimeout(()=>{e.target.textContent='처음 상태로';},4000);}};
 const zoom=f=>{const c=(scroll.scrollLeft+scroll.clientWidth/2)/pps;pps=Math.max(2,Math.min(110,pps*f));render();scroll.scrollLeft=c*pps-scroll.clientWidth/2;};
 $('btnZoomIn').onclick=()=>zoom(1.5);$('btnZoomOut').onclick=()=>zoom(1/1.5);$('btnFit').onclick=()=>{pps=Math.max(2,(scroll.clientWidth-50)/T);render();scroll.scrollLeft=0;};
-scroll.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2);}else if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){scroll.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
+scroll.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2);}else if(e.altKey){scroll.scrollLeft+=e.deltaY||e.deltaX;e.preventDefault();}},{passive:false});
 $('btnCopy').onclick=async()=>{const txt=exportText(),box=$('copyBox'),msg=$('copyMsg');box.value=txt;
   try{await navigator.clipboard.writeText(txt);msg.textContent='복사했어요. 대화창에 붙여 넣어 주세요.';box.style.display='none';}
   catch(e){box.style.display='block';box.focus();box.select();msg.textContent='자동 복사가 막혀 있어요. 위 글이 선택돼 있으니 Ctrl+C로 복사해 주세요.';}};
@@ -405,15 +418,36 @@ window.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCa
     else if(c==='Equal'||c==='NumpadAdd')hit(()=>zoom(1.5));
     else if(c==='Minus'||c==='NumpadSubtract')hit(()=>zoom(1/1.5));
     return;}
-  if(e.altKey)return;
+  const sh=e.shiftKey,al=e.altKey;
+  if(al){
+    if(c==='KeyX'&&!sh)hit(()=>{range=null;sel=null;render();});
+    else if(c==='KeyM'&&sh)hit(()=>jumpNote(-1));
+    else if(c==='KeyM')hit(doNote);
+    return;}
+  if(sh){
+    if(c==='KeyZ')hit(()=>$('btnFit').click());
+    else if(c==='KeyM')hit(()=>jumpNote(1));
+    else if(c==='KeyX')hit(()=>{const g=segAtPlay();if(g)setRange(g.a,g.b);});
+    else if(c==='ArrowLeft')hit(()=>{v.pause();seek(v.currentTime-10*FR);});
+    else if(c==='ArrowRight')hit(()=>{v.pause();seek(v.currentTime+10*FR);});
+    return;}
   if(c==='Space')hit(toggle);
-  else if(c==='KeyZ'&&e.shiftKey)hit(()=>$('btnFit').click());
+  else if(c==='KeyA')hit(()=>setMode('select'));
+  else if(c==='KeyB')hit(()=>setMode('split'));
+  else if(c==='BracketLeft')hit(()=>setRange(0,v.currentTime));
+  else if(c==='BracketRight')hit(()=>setRange(v.currentTime,T));
   else if(c==='KeyQ')hit(()=>doDelSide(true));
   else if(c==='KeyW')hit(()=>doDelSide(false));
+  else if(c==='KeyV')hit(toggleSeg);
+  else if(c==='KeyJ')hit(()=>shuttle(-1));
+  else if(c==='KeyK')hit(()=>shuttle(0));
+  else if(c==='KeyL')hit(()=>shuttle(1));
   else if(c==='Delete'||c==='Backspace')hit(doDelete);
   else if(c==='KeyM')hit(doNote);
   else if(c==='KeyI')hit(()=>markRange(true));
   else if(c==='KeyO')hit(()=>markRange(false));
+  else if(c==='Digit1'||c==='Numpad1')hit(()=>clipEdge(true));
+  else if(c==='Digit2'||c==='Numpad2')hit(()=>clipEdge(false));
   else if(c==='ArrowLeft')hit(()=>{v.pause();seek(v.currentTime-FR);});
   else if(c==='ArrowRight')hit(()=>{v.pause();seek(v.currentTime+FR);});
   else if(c==='ArrowUp')hit(()=>jumpCut(-1));
