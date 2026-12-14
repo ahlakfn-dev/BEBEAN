@@ -36,15 +36,19 @@ header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(
 header h1{font-size:16px;margin:0;font-weight:700}
 header .sp{flex:1}
 header small{color:var(--mute)}
+.seg2{display:flex}.seg2 button{border-radius:0}.seg2 button:first-child{border-radius:6px 0 0 6px}.seg2 button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+kbd{font:inherit;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center}
 .top{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:12px;padding:12px 16px}
 .preview{min-height:0;display:flex;flex-direction:column;gap:8px}
 .stage{position:relative;flex:1;min-height:120px;background:#000;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .stage video{max-width:100%;max-height:100%;display:block}
 .frame{position:relative;max-width:100%;max-height:100%;aspect-ratio:16/9;height:100%}
 .frame video{width:100%;height:100%}
-.ov-sub{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:#fff;color:#000;font-weight:600;padding:.25em .7em;white-space:nowrap;font-size:clamp(11px,2.3cqw,24px)}
+.ov-sub{position:absolute;left:50%;bottom:var(--subB,6%);transform:translateX(-50%);background:#fff;color:#000;font-weight:600;padding:.25em .7em;white-space:nowrap;font-size:clamp(11px,2.3cqw,24px)}
 .frame{container-type:inline-size}
-.ov-hud{position:absolute;left:2.5%;bottom:6.5%;background:#fff;color:#000;font-weight:600;padding:.25em .6em;font-size:clamp(9px,1.6cqw,16px);letter-spacing:.08em}
+.ov-hud{position:absolute;left:var(--hudL,2.5%);bottom:var(--hudB,6.5%);background:#fff;color:#000;font-weight:600;padding:.25em .6em;font-size:clamp(9px,1.6cqw,16px);letter-spacing:.08em}
 .ov-cut{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(192,57,43,.35) 0 12px,transparent 12px 24px);display:none;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;text-shadow:0 1px 3px #000}
 .transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .time{font-variant-numeric:tabular-nums;font-weight:600}
@@ -77,7 +81,7 @@ ol.req li{cursor:pointer} ol.req li:hover{color:var(--accent)}
 .blk{position:absolute;top:3px;bottom:3px;border-radius:4px;overflow:hidden;white-space:nowrap;font-size:11px;line-height:1.2;padding:2px 4px;cursor:pointer;user-select:none;border:1px solid transparent}
 .blk.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .seg{background:var(--seg);padding-left:0;display:flex;align-items:stretch;gap:4px}
-.seg .th{flex:0 0 auto;width:74px;background-image:url(thumbs.jpg);background-size:auto 100%;background-repeat:no-repeat}
+.seg .th{flex:0 0 auto;width:74px;background-image:var(--thumbs);background-size:auto 100%;background-repeat:no-repeat}
 .seg .lb{align-self:center;color:var(--mute);font-variant-numeric:tabular-nums}
 .seg.b .lb::after{content:" · 풍경"}
 .seg.rm{background:var(--cut-soft)}
@@ -109,8 +113,10 @@ canvas#wave{position:absolute;left:0;top:0;height:100%}
 <body>
 <header>
   <h1>비빈 편집실</h1>
-  <small id="hdrInfo">롱폼 v2</small>
+  <div class="seg2" role="group" aria-label="영상 고르기"><button id="pLong" aria-pressed="true">롱폼</button><button id="pShort" aria-pressed="false">숏폼</button></div>
+  <small id="hdrInfo"></small>
   <span class="sp"></span>
+  <button id="btnKeys">단축키</button>
   <button id="btnUndo" title="Ctrl+Z">되돌리기</button>
   <button id="btnRedo" title="Ctrl+Shift+Z">다시 하기</button>
   <button id="btnReset" class="danger">처음 상태로</button>
@@ -119,7 +125,7 @@ canvas#wave{position:absolute;left:0;top:0;height:100%}
 <div class="top">
   <section class="preview">
     <div class="stage"><div class="frame">
-      <video id="v" src="proxy.mp4" preload="auto" playsinline></video>
+      <video id="v" preload="auto" playsinline></video>
       <div class="ov-hud" id="ovHud"></div>
       <div class="ov-sub" id="ovSub" hidden></div>
       <div class="ov-cut" id="ovCut">지운 구간</div>
@@ -147,15 +153,17 @@ canvas#wave{position:absolute;left:0;top:0;height:100%}
 </div>
 
 <div class="tools">
-  <button id="btnSplit" title="S">재생 위치에서 자르기</button>
+  <button id="btnSplit" title="Ctrl+B">재생 위치에서 자르기</button>
   <button id="btnDel" class="danger" title="Delete">선택한 것 지우기</button>
   <button id="btnRestore">되살리기</button>
-  <button id="btnNote" title="N">메모 남기기</button>
+  <button id="btnDelL" title="Q">왼쪽 지우기</button>
+  <button id="btnDelR" title="W">오른쪽 지우기</button>
+  <button id="btnNote" title="M">메모 남기기</button>
   <span class="sp"></span>
   <small>눈금 줄을 끌면 구간이 잡혀요</small>
-  <button id="btnZoomOut" aria-label="타임라인 축소">−</button>
-  <button id="btnZoomIn" aria-label="타임라인 확대">＋</button>
-  <button id="btnFit">전체 보기</button>
+  <button id="btnZoomOut" title="Ctrl+−" aria-label="타임라인 축소">−</button>
+  <button id="btnZoomIn" title="Ctrl++" aria-label="타임라인 확대">＋</button>
+  <button id="btnFit" title="Shift+Z">전체 보기</button>
 </div>
 
 <div class="tlwrap">
@@ -181,18 +189,30 @@ canvas#wave{position:absolute;left:0;top:0;height:100%}
 <script>
 (async function(){
 const $=id=>document.getElementById(id);
-const D=await (await fetch('data.json')).json();
-const T=D.T, FR=1001/30000, KEY='bebean-editor-long-v2';
+const PROJ={long:{name:'롱폼 v2',data:'data.json',video:'proxy.mp4',thumbs:'thumbs.jpg',ar:'16/9',tar:96/54,subB:'6%',hudB:'6.5%',hudL:'2.5%',key:'bebean-editor-long-v2'},
+  short:{name:'숏폼 v2',data:'data_short.json',video:'proxy_short.mp4',thumbs:'thumbs_short.jpg',ar:'9/16',tar:54/96,subB:'25%',hudB:'19.5%',hudL:'5.5%',key:'bebean-editor-short-v2'}};
+const FR=1001/30000;let D,T,KEY,P,pieceBounds=[0],showKeys=false;
 const v=$('v'), tl=$('tl'), scroll=$('scroll');
-const pieceBounds=[0,...D.pieces.map(p=>p.e)];
 const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)};
 const clen=s=>[...s].reduce((n,c)=>n+(c>='가'&&c<='힣'?1:.5),0);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ── 상태: 내가 고친 것만 담는다 ── */
 const fresh=()=>({splits:[],removed:[],subs:D.subs.map((s,i)=>({id:i,s:s.s,e:s.e,t:s.t,del:false})),notes:[]});
-let S=fresh(), hist=[], redo=[], sel=null, range=null, pps=8;
-try{const sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv&&sv.subs&&sv.subs.length===D.subs.length) S=sv;}catch(e){}
+let S, hist=[], redo=[], sel=null, range=null, pps=8;
+async function load(name){
+  P=PROJ[name]||PROJ.long;v.pause();
+  D=await (await fetch(P.data)).json();T=D.T;KEY=P.key;pieceBounds=[0,...D.pieces.map(p=>p.e)];
+  S=fresh();hist=[];redo=[];sel=null;range=null;
+  try{const sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv&&sv.subs&&sv.subs.length===D.subs.length) S=sv;}catch(e){}
+  try{localStorage.setItem('bebean-editor-proj',name)}catch(e){}
+  v.src=P.video;document.querySelector('.frame').style.aspectRatio=P.ar;
+  const rs=document.documentElement.style;rs.setProperty('--thumbs',`url(${P.thumbs})`);rs.setProperty('--subB',P.subB);rs.setProperty('--hudB',P.hudB);rs.setProperty('--hudL',P.hudL);
+  $('pLong').setAttribute('aria-pressed',name!=='short');$('pShort').setAttribute('aria-pressed',name==='short');
+  $('tDur').textContent=fmt(T);$('hdrInfo').textContent=`${P.name} · ${fmt(T).slice(0,-3)} · 조각 ${D.pieces.length}개 · 자막 ${D.subs.length}줄`;
+  pps=Math.max(6,Math.min(110,(scroll.clientWidth-50)/T*(T>90?3:1)));scroll.scrollLeft=0;
+  $('copyBox').style.display='none';render();updateOverlay();
+}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const commit=fn=>{hist.push(JSON.stringify(S)); if(hist.length>80)hist.shift(); redo=[]; fn(); save(); render();};
 
@@ -220,7 +240,7 @@ function requests(){
   for(const n of S.notes)out.push({t:n.a,txt:`메모 ${fmt(n.a)}~${fmt(n.b)}: ${n.text||'(내용 없음)'}`});
   return out.sort((a,b)=>a.t-b.t);
 }
-const exportText=()=>{const r=requests();return '[롱폼 v2 수정 요청 · 시각은 영상 속 분:초]\n'+r.map((x,i)=>`${i+1}. ${x.txt}`).join('\n');};
+const exportText=()=>{const r=requests();return `[${P.name} 수정 요청 · 시각은 영상 속 분:초]\n`+r.map((x,i)=>`${i+1}. ${x.txt}`).join('\n');};
 
 /* ── 타임라인 그리기 ── */
 const X=t=>t*pps;
@@ -236,7 +256,7 @@ function render(){
     `<span class="th"></span><span class="lb">${p.clip||''} · ${(g.b-g.a).toFixed(1)}초</span><span class="hdl l" data-h="l"></span><span class="hdl r" data-h="r"></span>`);
     d.title=`${fmt(g.a)}~${fmt(g.b)} · 원본 ${p.clip} (${p.clock?.slice(0,2)}시 ${p.clock?.slice(2)}분 촬영)`;
     d.dataset.i=i;d.addEventListener('pointerdown',e=>segDown(e,g));ts.appendChild(d);
-    requestAnimationFrame(()=>{const th=d.querySelector('.th');const h=d.clientHeight||42;const w=h*96/54;th.style.width=Math.min(w,Math.max(0,d.clientWidth-4))+'px';th.style.backgroundPosition=(-g.pi*w)+'px 0';});});
+    requestAnimationFrame(()=>{const th=d.querySelector('.th');const h=d.clientHeight||42;const w=h*P.tar;th.style.width=Math.min(w,Math.max(0,d.clientWidth-4))+'px';th.style.backgroundPosition=(-g.pi*w)+'px 0';});});
   // 자막
   const tb=$('trkSub');tb.innerHTML='';
   S.subs.forEach(s=>{const o=D.subs[s.id];const chg=s.t!==o.t||Math.abs(s.s-o.s)>.005||Math.abs(s.e-o.e)>.005;
@@ -276,7 +296,7 @@ function renderInspector(){
       <dt>원본</dt><dd>${p.clip}번 클립 ${a.t.toFixed(2)}~${b.t.toFixed(2)}초 · ${p.clock.slice(0,2)}시 ${p.clock.slice(2)}분 촬영</dd>
       <dt>종류</dt><dd>${p.k==='b'?'풍경(말 없음)':'말하는 장면'}${p.vclip?` · 화면은 ${p.vclip}번으로 덮음`:''}</dd></dl>
       <div class="row">${g.rm?'<button id="iRes">되살리기</button>':'<button id="iDel" class="danger">이 조각 지우기</button>'}<button id="iNote">메모 남기기</button><button id="iPlay">이 조각만 재생</button></div>
-      <small class="empty">조각 양 끝을 안쪽으로 끌면 그만큼 잘려요. 가운데를 자르려면 재생 위치를 옮기고 「재생 위치에서 자르기」.</small>`;
+      <small class="empty">조각 양 끝을 안쪽으로 끌면 그만큼 잘려요. 가운데를 자르려면 재생 위치를 옮기고 Ctrl+B.</small>`;
     if(g.rm)$('iRes').onclick=()=>commit(()=>subRemoved(g.a,g.b));else $('iDel').onclick=()=>commit(()=>addRemoved(g.a,g.b));
     $('iNote').onclick=()=>addNote(g.a,g.b);$('iPlay').onclick=()=>{playUntil=g.b;seek(g.a);v.play();};return;}
   if(sel&&sel.type==='sub'){const s=S.subs[sel.id],o=D.subs[sel.id];const L=clen(s.t),cps=L/Math.max(.01,s.e-s.s);
@@ -297,12 +317,16 @@ function renderInspector(){
       <div class="row"><button id="iDel" class="danger">메모 지우기</button></div>`;
     $('iTxt').oninput=e=>{n.text=e.target.value;save();renderReq();};$('iTxt').onblur=()=>render();
     $('iDel').onclick=()=>commit(()=>{S.notes.splice(sel.i,1);sel=null;});return;}
-  el.innerHTML=`<h2>이렇게 써요</h2>
+  const K=[['Space','재생 / 멈춤'],['Ctrl+B','재생 위치에서 자르기'],['Q','재생 위치 왼쪽 지우기'],['W','재생 위치 오른쪽 지우기'],['Delete · Backspace','선택한 것 지우기'],
+    ['Ctrl+Z','되돌리기'],['Ctrl+Shift+Z','다시 하기'],['← · →','한 장(프레임)씩 이동'],['↑ · ↓','앞 · 뒤 컷 자리로 이동'],['Home · End','맨 처음 · 맨 끝'],
+    ['Ctrl++ · Ctrl+−','타임라인 확대 · 축소'],['Shift+Z','타임라인 전체 보기'],['I · O','구간 시작 · 끝 잡기'],['M','재생 위치에 메모(표시) 남기기']];
+  el.innerHTML=showKeys?`<h2>단축키 (캡컷 기본값과 같게 · 맥은 Ctrl 대신 ⌘)</h2><div class="keys">${K.map(k=>`<span>${k[0].split(' · ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</span><span>${k[1]}</span>`).join('')}</div>`
+  :`<h2>이렇게 써요</h2>
     <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
     <li>타임라인에서 <b>영상 조각</b>이나 <b>자막</b>을 누르면 여기서 고칠 수 있어요.</li>
     <li><b>눈금 줄을 끌어</b> 구간을 잡고 지우거나 메모를 남겨요.</li>
     <li>고친 것은 아래 <b>수정 요청</b>에 쌓여요. 복사해서 대화창에 붙여 넣으면 영상을 다시 만들어 드려요.</li></ol>
-    <small class="empty">스페이스 재생 · S 자르기 · Delete 지우기 · N 메모 · ←→ 한 장씩 · Ctrl+Z 되돌리기</small>`;
+    <small class="empty">단축키는 캡컷과 같아요. 위의 「단축키」 버튼을 누르면 목록이 나와요.</small>`;
 }
 let subEditing=false;
 function addNote(a,b){commit(()=>{S.notes.push({a,b,text:''});sel={type:'note',i:S.notes.length-1};range=null;});const t=$('iTxt');if(t)t.focus();}
@@ -349,18 +373,22 @@ v.addEventListener('play',()=>$('btnPlay').textContent='멈춤');v.addEventListe
 v.addEventListener('seeked',()=>{updatePlayhead();updateOverlay();});
 const toggle=()=>{if(v.paused){playUntil=null;v.play().catch(()=>{});}else v.pause();};
 $('btnPlay').onclick=toggle;$('btnBack').onclick=()=>{v.pause();seek(v.currentTime-FR);};$('btnFwd').onclick=()=>{v.pause();seek(v.currentTime+FR);};
-$('tDur').textContent=fmt(T);
 
 /* ── 도구 ── */
 const doSplit=()=>{const t=v.currentTime;commit(()=>{addSplit(t);sel={type:'seg',a:+t.toFixed(3)};range=null;});};
 const doDelete=()=>{if(range&&(!sel||sel.type==='range'))return commit(()=>{addRemoved(range.a,range.b);range=null;});
   if(!sel)return;if(sel.type==='seg'){const g=segs().find(x=>Math.abs(x.a-sel.a)<.002);if(g)commit(()=>addRemoved(g.a,g.b));}
   else if(sel.type==='sub')commit(()=>{S.subs[sel.id].del=true;});else if(sel.type==='note')commit(()=>{S.notes.splice(sel.i,1);sel=null;});};
+const segAtPlay=()=>{const t=v.currentTime;if(sel&&sel.type==='seg'){const g=segs().find(x=>Math.abs(x.a-sel.a)<.002);if(g&&t>g.a&&t<g.b)return g;}return segs().find(x=>t>=x.a&&t<x.b);};
+const doDelSide=left=>{const g=segAtPlay(),t=v.currentTime;if(!g||g.rm)return;if(left){if(t-g.a<.03)return;commit(()=>{addRemoved(g.a,t);sel={type:'seg',a:+t.toFixed(3)};range=null;});}else{if(g.b-t<.03)return;commit(()=>{addRemoved(t,g.b);sel={type:'seg',a:g.a};range=null;});}};
+const jumpCut=dir=>{const b=bounds(),t=v.currentTime;const x=dir>0?b.find(y=>y>t+.02):[...b].reverse().find(y=>y<t-.02);if(x!==undefined){v.pause();seek(x);}};
+const markRange=isIn=>{const t=v.currentTime;if(isIn)range={a:t,b:range&&range.b>t?range.b:Math.min(T,t+1)};else range={a:range&&range.a<t?range.a:Math.max(0,t-1),b:t};sel={type:'range'};render();};
 const doRestore=()=>{if(!sel)return;if(sel.type==='seg'){const g=segs().find(x=>Math.abs(x.a-sel.a)<.002);if(g)commit(()=>subRemoved(g.a,g.b));}else if(sel.type==='sub')commit(()=>{S.subs[sel.id].del=false;});};
 const doNote=()=>{if(range)return addNote(range.a,range.b);if(sel&&sel.type==='seg'){const g=segs().find(x=>Math.abs(x.a-sel.a)<.002);if(g)return addNote(g.a,g.b);}
   if(sel&&sel.type==='sub'){const s=S.subs[sel.id];return addNote(s.s,s.e);}const t=v.currentTime;addNote(t,Math.min(T,t+2));};
 const undo=()=>{if(!hist.length)return;redo.push(JSON.stringify(S));S=JSON.parse(hist.pop());sel=null;save();render();};
 const redoF=()=>{if(!redo.length)return;hist.push(JSON.stringify(S));S=JSON.parse(redo.pop());sel=null;save();render();};
+$('btnDelL').onclick=()=>doDelSide(true);$('btnDelR').onclick=()=>doDelSide(false);$('btnKeys').onclick=()=>{showKeys=!showKeys;sel=null;range=null;render();};$('pLong').onclick=()=>load('long');$('pShort').onclick=()=>load('short');
 $('btnSplit').onclick=doSplit;$('btnDel').onclick=doDelete;$('btnRestore').onclick=doRestore;$('btnNote').onclick=doNote;$('btnUndo').onclick=undo;$('btnRedo').onclick=redoF;
 let resetArm=0;$('btnReset').onclick=e=>{const n=Date.now();if(n-resetArm<4000){commit(()=>{S=fresh();sel=null;range=null;});e.target.textContent='처음 상태로';resetArm=0;}else{resetArm=n;e.target.textContent='한 번 더 누르면 모두 되돌려요';setTimeout(()=>{e.target.textContent='처음 상태로';},4000);}};
 const zoom=f=>{const c=(scroll.scrollLeft+scroll.clientWidth/2)/pps;pps=Math.max(2,Math.min(110,pps*f));render();scroll.scrollLeft=c*pps-scroll.clientWidth/2;};
@@ -370,18 +398,32 @@ $('btnCopy').onclick=async()=>{const txt=exportText(),box=$('copyBox'),msg=$('co
   try{await navigator.clipboard.writeText(txt);msg.textContent='복사했어요. 대화창에 붙여 넣어 주세요.';box.style.display='none';}
   catch(e){box.style.display='block';box.focus();box.select();msg.textContent='자동 복사가 막혀 있어요. 위 글이 선택돼 있으니 Ctrl+C로 복사해 주세요.';}};
 window.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='textarea'||tag==='input')return;
-  if(e.code==='Space'){e.preventDefault();toggle();}
-  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redoF():undo();}
-  else if(e.key==='s'||e.key==='S'||e.key==='ㄴ')doSplit();
-  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();doDelete();}
-  else if(e.key==='n'||e.key==='N'||e.key==='ㅜ')doNote();
-  else if(e.key==='ArrowLeft'){e.preventDefault();v.pause();seek(v.currentTime-(e.shiftKey?1:FR));}
-  else if(e.key==='ArrowRight'){e.preventDefault();v.pause();seek(v.currentTime+(e.shiftKey?1:FR));}
-  else if(e.key==='Escape'){sel=null;range=null;render();}});
-window.addEventListener('resize',()=>render());
-pps=Math.max(6,(scroll.clientWidth-50)/T*3);
-$('hdrInfo').textContent=`롱폼 v2 · ${fmt(T).slice(0,-3)} · 조각 ${D.pieces.length}개 · 자막 ${D.subs.length}줄`;
-render();updateOverlay();requestAnimationFrame(loop);
+  const mod=e.ctrlKey||e.metaKey,c=e.code,hit=f=>{e.preventDefault();f();};
+  if(mod){
+    if(c==='KeyB')hit(doSplit);
+    else if(c==='KeyZ')hit(e.shiftKey?redoF:undo);
+    else if(c==='Equal'||c==='NumpadAdd')hit(()=>zoom(1.5));
+    else if(c==='Minus'||c==='NumpadSubtract')hit(()=>zoom(1/1.5));
+    return;}
+  if(e.altKey)return;
+  if(c==='Space')hit(toggle);
+  else if(c==='KeyZ'&&e.shiftKey)hit(()=>$('btnFit').click());
+  else if(c==='KeyQ')hit(()=>doDelSide(true));
+  else if(c==='KeyW')hit(()=>doDelSide(false));
+  else if(c==='Delete'||c==='Backspace')hit(doDelete);
+  else if(c==='KeyM')hit(doNote);
+  else if(c==='KeyI')hit(()=>markRange(true));
+  else if(c==='KeyO')hit(()=>markRange(false));
+  else if(c==='ArrowLeft')hit(()=>{v.pause();seek(v.currentTime-FR);});
+  else if(c==='ArrowRight')hit(()=>{v.pause();seek(v.currentTime+FR);});
+  else if(c==='ArrowUp')hit(()=>jumpCut(-1));
+  else if(c==='ArrowDown')hit(()=>jumpCut(1));
+  else if(c==='Home')hit(()=>seek(0));
+  else if(c==='End')hit(()=>seek(T));
+  else if(c==='Escape'){sel=null;range=null;render();}});
+window.addEventListener('resize',()=>{if(D)render();});
+let first='long';try{first=localStorage.getItem('bebean-editor-proj')||'long'}catch(e){}
+await load(first);requestAnimationFrame(loop);
 })();
 </script>
 </body>
