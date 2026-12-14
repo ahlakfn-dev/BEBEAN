@@ -109,6 +109,26 @@ for line,sg in zip(T,segs):
         if a>=b: a=max(0,b-1)
         subs.append([ws[a]['start'],ws[b-1]['end'],c])
 # 첫 통화 문장은 실제 소리가 136.1초에 시작(받아쓰기가 0.4초 이르게 적음)
+# 받아쓰기 시각(틈 없이 이어 들은 시각)을 실제 화면 시각으로 바꾼다 — sync_fix.py의 표
+sys.path.insert(0,'작업/자막'); import sync_fix
+MAP=json.load(open('작업/컷v5/시각표.json'))
+subs=[[sync_fix.conv(a,MAP),sync_fix.conv(b,MAP),c] for a,b,c in subs]
+# 받아쓰기는 쉬었다 말할 때 낱말 시작을 '조용한 구간의 처음'으로 적는다 → 자막이 말보다 먼저 뜬다.
+# 자막이 뜨는 순간 소리가 조용하면, 실제로 말소리가 커지는 때까지 자막 시작을 늦춘다.
+import subprocess,numpy as np
+_x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','작업/컷v5/소리_맞춤.wav','-ac','1','-ar','16000','-af','highpass=f=200,lowpass=f=3800','-f','s16le','-'],capture_output=True).stdout,np.int16).astype(np.float32)/32768
+_e=np.array([20*np.log10(np.sqrt((_x[i:i+160]**2).mean())+1e-7) for i in range(0,len(_x)-160,160)])
+_thr=np.zeros(len(_e)); _vb=MAP['v']+[MAP['T']]
+for i in range(len(_vb)-1):
+    a_,b_=int(_vb[i]*100),min(len(_e),int(_vb[i+1]*100))
+    if b_>a_: _thr[a_:b_]=np.percentile(_e[a_:b_],20)+8
+_sp=_e>_thr
+moved=[]
+for sb in subs:
+    k=int(sb[0]*100); lim=int(min(sb[1]-0.5,sb[0]+2.5)*100); j=k
+    while j<lim and _sp[j:j+8].sum()<5: j+=1
+    if j>k+3 and j<lim: moved.append(round((j-k)/100,2)); sb[0]=j/100-0.03
+print('말 시작에 맞춰 늦춘 자막',len(moved),'개, 중앙값 %.2f초, 최대 %.2f초'%(np.median(moved),max(moved)))
 fr=lambda t:round(t*FPS)
 S=[[fr(a),fr(b),c] for a,b,c in subs]
 for i,s in enumerate(S):
@@ -123,10 +143,17 @@ for i,s in enumerate(S):
 for i,x in enumerate(S):
     if x[2].startswith('이 커피가 365일'):
         x[0]=round(13.08*FPS); S[i-1][1]=min(S[i-1][1],round(12.35*FPS))
+# 시작을 늦춰서 너무 짧아지거나 빨라진 자막은 끝을 조금(최대 0.3초) 늘리고 다음 자막을 그만큼 늦춘다
+import math
+for i,x in enumerate(S[:-1]):
+    need=max(20,math.ceil(clen(x[2])/12*FPS)+1); d_=x[1]-x[0]
+    if d_<need:
+        sh=min(need-d_,9); n_=S[i+1]
+        if n_[1]-(x[1]+sh+2)>=20: x[1]+=sh; n_[0]=max(n_[0],x[1]+2)
 def tc(f):
     ms=round(f/FPS*1000); return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}"
 bad=0
-with open('작업/자막/자막_v1.srt','w') as f:
+with open('작업/자막/자막_v2.srt','w') as f:
     for i,(a,b,c) in enumerate(S,1):
         f.write(f"{i}\n{tc(a)} --> {tc(b)}\n{c}\n\n")
         d=(b-a)/FPS; L=clen(c)
@@ -136,5 +163,5 @@ with open('작업/자막/자막_v1.srt','w') as f:
         if b-a<20: fl.append('짧음%d'%(b-a))
         if c[-1] in '.,': fl.append('마침표')
         if fl: bad+=1; print(tc(a),round(d,2),L,c,fl)
-json.dump(S,open('작업/자막/자막_v1.json','w'),ensure_ascii=False)
+json.dump(S,open('작업/자막/자막_v2.json','w'),ensure_ascii=False)
 print('자막',len(S),'걸린 줄',bad)
