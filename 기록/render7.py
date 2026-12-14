@@ -44,7 +44,7 @@ for i,p in enumerate(P):
             if p.get('mute'): g=-80
         fo=max(0,d-0.03)
         if spd!=1.0:
-            cmd=['ffmpeg','-v','error','-y','-ss',f'{va:.3f}','-t',f'{d*spd:.3f}','-i',src(vc),'-f','lavfi','-t',f'{d:.4f}','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a']+V[:1]+[f'setpts=PTS/{spd},'+V[1]]+V[2:]+A+['-t',f'{d:.4f}',tmp]
+            cmd=['ffmpeg','-v','error','-y','-ss',f'{va:.3f}','-t',f'{d*spd:.3f}','-i',src(vc),'-f','lavfi','-t',f'{d:.4f}','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a']+V[:1]+[f'setpts=PTS/{spd},tpad=stop_mode=clone:stop_duration=8,'+V[1]]+V[2:]+A+['-t',f'{d:.4f}',tmp]
         else:
             af=f"volume={g:.1f}dB,afade=t=in:d=0.02,afade=t=out:st={fo:.3f}:d=0.03,aresample=48000,apad=whole_dur={d:.4f}"
             cmd=['ffmpeg','-v','error','-y','-ss',f'{va:.3f}','-t',f'{d+0.1:.3f}','-i',src(vc),'-ss',f'{a:.3f}','-t',f'{d:.3f}','-i',src(n),'-map','0:v:0','-map','1:a:0']+V+['-af',af]+A+['-t',f'{d:.4f}',tmp]
