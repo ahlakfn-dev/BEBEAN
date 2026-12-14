@@ -40,6 +40,7 @@ for i,p in enumerate(P):
         if p['k'] in 'vs': g=gain[n]
         else:
             m,mx=lvl(n,a,d*spd); g=min(-36-m,-12-mx,12)
+            if p.get('mute'): g=-80
         fo=max(0,d-0.03)
         if spd!=1.0:
             cmd=['ffmpeg','-v','error','-y','-ss',f'{va:.3f}','-t',f'{d*spd:.3f}','-i',src(vc),'-f','lavfi','-t',f'{d:.4f}','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a']+V[:1]+[f'setpts=PTS/{spd},'+V[1]]+V[2:]+A+['-t',f'{d:.4f}',tmp]

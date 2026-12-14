@@ -4,6 +4,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 sys.path.insert(0,'작업/컷v6'); from edl6 import SEQ
 LEN={n.split('_')[2]:d for n,d in json.load(open('기록/클립목록.json'))}
+MUTE={'0044','0071','0046','0101','0102','0099','0049','0043','0057','0015','0023','0070','0012','0063'}  # 남의 말소리가 섞인 클립은 나레이션 구간에서 소리를 끈다
 RATE=5.2  # 1초에 읽는 글자 수(차 안 말 속도 기준)
 def syl(t):
     n=len(re.findall('[가-힣]',t))+1.5*len(re.findall(r'\d',t))+2*len(re.findall(r'\dg',t))+len(re.findall('bar',t))+2*t.count('.5')
@@ -61,7 +62,7 @@ for ent in SEQ:
             for sh in shots:
                 c,a=sh[0],sh[1]; sp=sh[2] if len(sh)>2 else 1.0
                 a=max(0,min(a,LEN[c]-each*sp-0.05))
-                add({'k':'n','clip':c,'a':round(a,3),'d':each,'sp':sp})
+                add({'k':'n','clip':c,'a':round(a,3),'d':each,'sp':sp,'mute':c in MUTE})
             blk['lines'].append({'s':t0,'e':T,'text':text})
         blk['e']=T; NARR.append(blk)
     elif ent[0]=='CARD':
