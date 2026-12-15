@@ -1,0 +1,242 @@
+[
+ {
+  "t": 1.85,
+  "file": "pour.wav",
+  "what": "에스프레소 줄기",
+  "start": 1.85,
+  "peak_db": -26,
+  "voice_rms_db_1s": -19.1
+ },
+ {
+  "t": 24.5,
+  "file": "sweep_1.wav",
+  "what": "지도1 확대",
+  "start": 24.194,
+  "peak_db": -24,
+  "voice_rms_db_1s": -19.6
+ },
+ {
+  "t": 33.2,
+  "file": "fast_1.wav",
+  "what": "빠른 카메라 회전",
+  "start": 33.155,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.5
+ },
+ {
+  "t": 54.7,
+  "file": "taps4.wav",
+  "what": "휴대폰 입력",
+  "start": 54.7,
+  "peak_db": -22,
+  "voice_rms_db_1s": -20.8
+ },
+ {
+  "t": 56.9,
+  "file": "ice_1.wav",
+  "what": "아이스 컵 들기",
+  "start": 56.9,
+  "peak_db": -24,
+  "voice_rms_db_1s": -21.5
+ },
+ {
+  "t": 75.9,
+  "file": "dial_1.wav",
+  "what": "그라인더 조절",
+  "start": 75.9,
+  "peak_db": -22,
+  "voice_rms_db_1s": -18.3
+ },
+ {
+  "t": 91.6,
+  "file": "pour.wav",
+  "what": "에스프레소 줄기",
+  "start": 91.6,
+  "peak_db": -26,
+  "voice_rms_db_1s": -27.1
+ },
+ {
+  "t": 92.9,
+  "file": "stir.wav",
+  "what": "스푼 젓기",
+  "start": 92.9,
+  "peak_db": -24,
+  "voice_rms_db_1s": -18.7
+ },
+ {
+  "t": 97.6,
+  "file": "milk.wav",
+  "what": "우유 붓기",
+  "start": 97.6,
+  "peak_db": -26,
+  "voice_rms_db_1s": -39.0
+ },
+ {
+  "t": 103.9,
+  "file": "cupset.wav",
+  "what": "잔 내려놓기",
+  "start": 103.9,
+  "peak_db": -22,
+  "voice_rms_db_1s": -22.3
+ },
+ {
+  "t": 126.5,
+  "file": "rustle.wav",
+  "what": "비닐 포장",
+  "start": 126.5,
+  "peak_db": -28,
+  "voice_rms_db_1s": -32.6
+ },
+ {
+  "t": 142.6,
+  "file": "taps3.wav",
+  "what": "휴대폰 입력",
+  "start": 142.6,
+  "peak_db": -22,
+  "voice_rms_db_1s": -19.7
+ },
+ {
+  "t": 172.98,
+  "file": "wiper.wav",
+  "what": "와이퍼",
+  "start": 172.983,
+  "peak_db": -26,
+  "voice_rms_db_1s": -20.3
+ },
+ {
+  "t": 193.53,
+  "file": "metal_1.wav",
+  "what": "포터필터",
+  "start": 193.533,
+  "peak_db": -24,
+  "voice_rms_db_1s": -21.0
+ },
+ {
+  "t": 196.43,
+  "file": "tap1.wav",
+  "what": "저울 누르기",
+  "start": 196.433,
+  "peak_db": -22,
+  "voice_rms_db_1s": -19.3
+ },
+ {
+  "t": 208.48,
+  "file": "button.wav",
+  "what": "머신 버튼",
+  "start": 208.483,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.2
+ },
+ {
+  "t": 210.63,
+  "file": "brew.wav",
+  "what": "추출",
+  "start": 210.633,
+  "peak_db": -26,
+  "voice_rms_db_1s": -18.9
+ },
+ {
+  "t": 217.93,
+  "file": "stir.wav",
+  "what": "스푼 젓기",
+  "start": 217.933,
+  "peak_db": -24,
+  "voice_rms_db_1s": -19.1
+ },
+ {
+  "t": 222.93,
+  "file": "knock.wav",
+  "what": "탬핑",
+  "start": 222.933,
+  "peak_db": -22,
+  "voice_rms_db_1s": -22.4
+ },
+ {
+  "t": 230.33,
+  "file": "dial_2.wav",
+  "what": "그라인더 조절",
+  "start": 230.333,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.7
+ },
+ {
+  "t": 251.33,
+  "file": "sweep_2.wav",
+  "what": "지도2 확대",
+  "start": 251.019,
+  "peak_db": -24,
+  "voice_rms_db_1s": -20.1
+ },
+ {
+  "t": 255.21,
+  "file": "pop_1.wav",
+  "what": "지도2 색칠",
+  "start": 255.213,
+  "peak_db": -22,
+  "voice_rms_db_1s": -20.6
+ },
+ {
+  "t": 274.23,
+  "file": "metal_2.wav",
+  "what": "포터필터",
+  "start": 274.233,
+  "peak_db": -24,
+  "voice_rms_db_1s": -18.6
+ },
+ {
+  "t": 281.33,
+  "file": "fast_2.wav",
+  "what": "빠른 카메라 회전",
+  "start": 281.292,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.7
+ },
+ {
+  "t": 322.73,
+  "file": "leather.wav",
+  "what": "가죽 파우치",
+  "start": 322.61,
+  "peak_db": -22,
+  "voice_rms_db_1s": -41.0
+ },
+ {
+  "t": 327.93,
+  "file": "metal_3.wav",
+  "what": "포터필터 끼우기",
+  "start": 327.933,
+  "peak_db": -24,
+  "voice_rms_db_1s": -35.2
+ },
+ {
+  "t": 331.93,
+  "file": "glassset.wav",
+  "what": "잔 놓기",
+  "start": 331.933,
+  "peak_db": -22,
+  "voice_rms_db_1s": -17.2
+ },
+ {
+  "t": 338.33,
+  "file": "ice_2.wav",
+  "what": "아이스 젓기",
+  "start": 338.333,
+  "peak_db": -24,
+  "voice_rms_db_1s": -22.6
+ },
+ {
+  "t": 382.73,
+  "file": "dial_3.wav",
+  "what": "그라인더 조절",
+  "start": 382.733,
+  "peak_db": -22,
+  "voice_rms_db_1s": -20.8
+ },
+ {
+  "t": 389.23,
+  "file": "metal_4.wav",
+  "what": "포터필터",
+  "start": 389.233,
+  "peak_db": -24,
+  "voice_rms_db_1s": -20.8
+ }
+]
