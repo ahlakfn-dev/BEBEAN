@@ -1,0 +1,21 @@
+{"sounds":[
+ {"name":"pour","want":"espresso poured into a metal cup","sound":"water/pour","dur":1.6},
+ {"name":"milk","want":"milk poured into a mug","sound":"drink/pour","dur":3.0},
+ {"name":"brew","want":"a coffee machine brewing","sound":"coffee_machine/brew","dur":2.5},
+ {"name":"stir","want":"a spoon stirring in a glass of coffee","sound":"spoon/stir","dur":1.0},
+ {"name":"ice","want":"ice cubes in a glass","sound":"ice/cubes","n":2},
+ {"name":"cupset","want":"a ceramic cup set down","sound":"cup/set"},
+ {"name":"glassset","want":"a glass set down","sound":"glass/set"},
+ {"name":"taps4","want":"a finger tapping a phone screen","sound":"tap/finger","events":4,"dur":0.8},
+ {"name":"taps3","want":"a finger tapping a phone screen","sound":"tap/finger","events":3,"dur":0.7},
+ {"name":"tap1","want":"a finger touching a screen","sound":"tap/table"},
+ {"name":"dial","want":"a dial turned one notch","sound":"dial/click","n":3},
+ {"name":"metal","want":"a small metallic tick","sound":"tick/metal","n":4},
+ {"name":"rustle","want":"a plastic wrapper crinkled","sound":"crisp_packet/rustle","dur":1.5},
+ {"name":"wiper","want":"windscreen wipers sweeping once","sound":"wipers/sweep","dur":1.0},
+ {"name":"button","want":"a push button pressed","sound":"switch/push"},
+ {"name":"knock","want":"a small rounded knock","sound":"knock/soft"},
+ {"name":"leather","want":"a small leather pouch grabbed","sound":"leather/grab"},
+ {"name":"sweep","want":"a soft whoosh","sound":"whoosh/sweep","n":2},
+ {"name":"fast","want":"a fast whoosh","sound":"whoosh/fast","n":2}
+]}

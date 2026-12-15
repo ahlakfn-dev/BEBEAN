@@ -1,0 +1,242 @@
+[
+ {
+  "t": 1.85,
+  "file": "pour.wav",
+  "what": "에스프레소 줄기",
+  "start": 1.85,
+  "peak_db": -26,
+  "voice_rms_db_1s": -19.1
+ },
+ {
+  "t": 24.5,
+  "file": "sweep_1.wav",
+  "what": "지도1 확대",
+  "start": 24.194,
+  "peak_db": -24,
+  "voice_rms_db_1s": -19.6
+ },
+ {
+  "t": 33.2,
+  "file": "fast_1.wav",
+  "what": "빠른 카메라 회전",
+  "start": 33.155,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.5
+ },
+ {
+  "t": 54.7,
+  "file": "taps4.wav",
+  "what": "휴대폰 입력",
+  "start": 54.7,
+  "peak_db": -22,
+  "voice_rms_db_1s": -20.8
+ },
+ {
+  "t": 56.9,
+  "file": "ice_1.wav",
+  "what": "아이스 컵 들기",
+  "start": 56.9,
+  "peak_db": -24,
+  "voice_rms_db_1s": -21.5
+ },
+ {
+  "t": 75.9,
+  "file": "dial_1.wav",
+  "what": "그라인더 조절",
+  "start": 75.9,
+  "peak_db": -22,
+  "voice_rms_db_1s": -18.3
+ },
+ {
+  "t": 91.6,
+  "file": "pour.wav",
+  "what": "에스프레소 줄기",
+  "start": 91.6,
+  "peak_db": -26,
+  "voice_rms_db_1s": -27.1
+ },
+ {
+  "t": 92.9,
+  "file": "stir.wav",
+  "what": "스푼 젓기",
+  "start": 92.9,
+  "peak_db": -24,
+  "voice_rms_db_1s": -18.7
+ },
+ {
+  "t": 97.6,
+  "file": "milk.wav",
+  "what": "우유 붓기",
+  "start": 97.6,
+  "peak_db": -26,
+  "voice_rms_db_1s": -39.0
+ },
+ {
+  "t": 103.9,
+  "file": "cupset.wav",
+  "what": "잔 내려놓기",
+  "start": 103.9,
+  "peak_db": -22,
+  "voice_rms_db_1s": -22.3
+ },
+ {
+  "t": 126.5,
+  "file": "rustle.wav",
+  "what": "비닐 포장",
+  "start": 126.5,
+  "peak_db": -28,
+  "voice_rms_db_1s": -32.6
+ },
+ {
+  "t": 135.2,
+  "file": "taps3.wav",
+  "what": "휴대폰 입력",
+  "start": 135.2,
+  "peak_db": -22,
+  "voice_rms_db_1s": -18.8
+ },
+ {
+  "t": 173.05,
+  "file": "wiper.wav",
+  "what": "와이퍼",
+  "start": 173.05,
+  "peak_db": -26,
+  "voice_rms_db_1s": -20.3
+ },
+ {
+  "t": 193.6,
+  "file": "metal_1.wav",
+  "what": "포터필터",
+  "start": 193.6,
+  "peak_db": -24,
+  "voice_rms_db_1s": -21.0
+ },
+ {
+  "t": 196.5,
+  "file": "tap1.wav",
+  "what": "저울 누르기",
+  "start": 196.5,
+  "peak_db": -22,
+  "voice_rms_db_1s": -19.3
+ },
+ {
+  "t": 208.55,
+  "file": "button.wav",
+  "what": "머신 버튼",
+  "start": 208.55,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.2
+ },
+ {
+  "t": 210.7,
+  "file": "brew.wav",
+  "what": "추출",
+  "start": 210.7,
+  "peak_db": -26,
+  "voice_rms_db_1s": -18.9
+ },
+ {
+  "t": 218.0,
+  "file": "stir.wav",
+  "what": "스푼 젓기",
+  "start": 218.0,
+  "peak_db": -24,
+  "voice_rms_db_1s": -19.1
+ },
+ {
+  "t": 223.0,
+  "file": "knock.wav",
+  "what": "탬핑",
+  "start": 223.0,
+  "peak_db": -22,
+  "voice_rms_db_1s": -22.4
+ },
+ {
+  "t": 230.4,
+  "file": "dial_2.wav",
+  "what": "그라인더 조절",
+  "start": 230.4,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.7
+ },
+ {
+  "t": 251.4,
+  "file": "sweep_2.wav",
+  "what": "지도2 확대",
+  "start": 251.086,
+  "peak_db": -24,
+  "voice_rms_db_1s": -20.1
+ },
+ {
+  "t": 255.28,
+  "file": "pop_1.wav",
+  "what": "지도2 색칠",
+  "start": 255.28,
+  "peak_db": -22,
+  "voice_rms_db_1s": -20.6
+ },
+ {
+  "t": 274.3,
+  "file": "metal_2.wav",
+  "what": "포터필터",
+  "start": 274.3,
+  "peak_db": -24,
+  "voice_rms_db_1s": -18.6
+ },
+ {
+  "t": 281.4,
+  "file": "fast_2.wav",
+  "what": "빠른 카메라 회전",
+  "start": 281.359,
+  "peak_db": -22,
+  "voice_rms_db_1s": -21.7
+ },
+ {
+  "t": 322.8,
+  "file": "leather.wav",
+  "what": "가죽 파우치",
+  "start": 322.677,
+  "peak_db": -22,
+  "voice_rms_db_1s": -41.0
+ },
+ {
+  "t": 328.0,
+  "file": "metal_3.wav",
+  "what": "포터필터 끼우기",
+  "start": 328.0,
+  "peak_db": -24,
+  "voice_rms_db_1s": -35.2
+ },
+ {
+  "t": 332.0,
+  "file": "glassset.wav",
+  "what": "잔 놓기",
+  "start": 332.0,
+  "peak_db": -22,
+  "voice_rms_db_1s": -17.2
+ },
+ {
+  "t": 338.4,
+  "file": "ice_2.wav",
+  "what": "아이스 젓기",
+  "start": 338.4,
+  "peak_db": -24,
+  "voice_rms_db_1s": -22.6
+ },
+ {
+  "t": 382.8,
+  "file": "dial_3.wav",
+  "what": "그라인더 조절",
+  "start": 382.8,
+  "peak_db": -22,
+  "voice_rms_db_1s": -20.8
+ },
+ {
+  "t": 389.3,
+  "file": "metal_4.wav",
+  "what": "포터필터",
+  "start": 389.3,
+  "peak_db": -24,
+  "voice_rms_db_1s": -20.8
+ }
+]
