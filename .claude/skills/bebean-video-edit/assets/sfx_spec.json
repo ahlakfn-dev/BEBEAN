@@ -1,0 +1,8 @@
+{"sounds":[
+ {"name":"screen","want":"a soft whoosh for a transition, a broom's stroke","sound":"whoosh/sweep","n":4},
+ {"name":"bar","want":"a quick swish when a bar grows","sound":"flick/thin","n":4},
+ {"name":"photo","want":"a paper card sliding in","sound":"slide/paper","n":4},
+ {"name":"number","want":"a soft low thump when a number appears","sound":"thump/soft","n":6},
+ {"name":"tick","want":"a bright dry tick when a word is highlighted","sound":"tick/key","n":6},
+ {"name":"memo","want":"a page turn","sound":"next/page","n":3}
+]}
