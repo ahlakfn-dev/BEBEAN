@@ -1,0 +1,13 @@
+{"sounds": [
+ {"name": "enter_slide", "sound": "slide/paper", "n": 4},
+ {"name": "enter_page", "sound": "paper/page", "n": 3},
+ {"name": "pop", "want": "a short soft low thump when a card appears", "sound": "thump/door", "n": 5},
+ {"name": "tick", "sound": "tick/key", "n": 3},
+ {"name": "knock", "want": "a single soft knock on a wooden table", "events": 1, "n": 2},
+ {"name": "strike", "sound": "pencil/write", "dur": 0.6, "n": 2},
+ {"name": "draw", "sound": "pencil/write", "dur": 1.4, "n": 3},
+ {"name": "shutter_a", "sound": "camera/shutter"},
+ {"name": "shutter_b", "sound": "shutter/film"},
+ {"name": "shutter_c", "sound": "shutter/mirror"},
+ {"name": "flick", "sound": "flick/paper", "n": 3}
+]}
