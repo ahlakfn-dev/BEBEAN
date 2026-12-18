@@ -91,6 +91,11 @@ CPU에서 16분 영상이 20분 넘게 걸린다. 배경 작업으로 돌리고 
 - 컷 조각: 자막을 뺀 그래픽 버전(`NOSUB=1`로 overlay를 렌더)을 `scripts/split_clips.py 자막없는.mp4 cuts.json 완성/캡컷용_vN/컷`으로 자른다. 프레임 수가 컷 목록과 맞는지 처음·마지막 조각을 세어 본다.
 - 효과음 트랙 wav도 같이 준다.
 
+### 8. 편집실 (사용자가 직접 고치는 화면)
+- 재료 만들기: `scripts/make_editor.py 버전 자막없는.mp4 섞은소리.wav cues_final.txt 효과음목록.txt cuts.json 작업/06_편집실` → index.html·data.json·preview.mp4(960x540).
+- 아티팩트로 만든다(publish_files: 세 파일, 제목 "편집실"). 그다음 declare_capabilities로 `{"db": {}, "downloads": {}}`를 선언한다.
+- 사용자가 고친 내용은 db 문서 `edits/main`에 저장된다(지운 영상 조각, 자막 글자·시각, 효과음 이동·삭제, 메모). "편집실 반영해줘"라고 하면 그 문서를 읽고 새 이름으로 다시 렌더한다.
+
 ## 보고 형식
 - 결과 파일 경로와 길이·규격.
 - 검사 표: 항목 · 결과(개수) · 근거.
