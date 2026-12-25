@@ -163,11 +163,7 @@ def mP(t):  # 장교 팔레타(초상 자료가 없어 지도 위 이름으로)
     place(im, C_GUI, BELEM, t, 0, '그랑파라', dx=34, dy=30)
     x, y = C_GUI.proj(*CAY); d = ImageDraw.Draw(im)
     d.ellipse([x - 17, y - 17, x + 17, y + 17], fill=(255, 255, 255, 255), outline=INK, width=6)
-    if t >= 220.6:
-        off = (1 - ease((t - 220.6) / 0.3)) * 18
-        wm.label(d, x, y + off, '프란시스쿠 드 멜루 팔레타', size=56, weight='ExtraBold', dx=44, dy=-50, sub='카옌에 파견된 포르투갈 장교')
-    else:
-        wm.label(d, x, y, '카옌', size=46, dx=44, dy=-40)
+    wm.label(d, x, y, '카옌', size=46, dx=44, dy=-40)
     return im
 
 def m8(t):  # 카옌 → 파라 → 리우·상파울루
@@ -295,18 +291,22 @@ def sub(im, t):
 def frame(t, boxes=None):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     done = False
-    for a, b, key, big, small in FULL:   # 인물 초상(이름이 나올 때 3초)이 지도보다 먼저
-        if a <= t < b: fullphoto(im, t, a, key, big, small); done = True; break
-    if not done:
-        for a, b, fn in MAPS:
-            if a <= t < b: im = fn(t); done = True; break
+    for a, b, fn in MAPS:
+        if a <= t < b: im = fn(t); done = True; break
+    port = None
+    for a, b, key, big, small in FULL:   # 인물 초상: 이름이 나올 때 3초, 얼굴 옆(지도 위에서도 같은 자리)
+        if a <= t < b: port = (a, key, big.replace('\n', ' ')); break
     if not done:
         for a, b, fn in EXTRA:
-            if a <= t < b: fn(im, t)
-        for a, b, key, cap in SIDE:
-            if a <= t < b:
-                bx = card(im, t, a, key, cap, SX, SY, SW, SH)
-                if boxes is not None and bx: boxes.append(bx)
+            if a <= t < b and not port: fn(im, t)
+        if not port:
+            for a, b, key, cap in SIDE:
+                if a <= t < b:
+                    bx = card(im, t, a, key, cap, SX, SY, SW, SH)
+                    if boxes is not None and bx: boxes.append(bx)
+    if port:
+        bx = card(im, t, port[0], port[1], port[2], 540 if port[1] == 'p_baba' else SX, SY, SW, SH)
+        if boxes is not None and bx: boxes.append(bx)
     if not NOSUB:
         sb = sub(im, t)
         if boxes is not None and sb: boxes.append(sb)
