@@ -2,7 +2,7 @@
 import numpy as np, soundfile as sf, pyloudnorm as pyln
 from scenes import SCENES
 SR = 48000; D = '../../효과음/v2/'; TARGET = -32.0
-voice, sr = sf.read('../01_받아쓰기/음성_48k.wav'); assert sr == SR
+voice, sr = sf.read('음성_48k_컷.wav'); assert sr == SR
 track = np.zeros_like(voice); meter = pyln.Meter(SR, block_size=0.05)
 N = {'screen': 4, 'photo': 4, 'memo': 3, 'bar': 4}; cnt = {k: 0 for k in N}; rows = []; prev = None
 for i, s in enumerate(sorted(SCENES, key=lambda s: s['t0'])):

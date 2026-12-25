@@ -51,7 +51,7 @@ _ALL = [
  S(336.1, 341.6, 'kaffeeriecher', crop=(0.1, 0.1, 0.9, 0.8)),
  S(345.1, 352.3, 'prison', label='슈판다우 요새', sub='프로이센 시대의 요새 감옥 · 참고 사진'),
  S(356.9, 360.3, 'gustav3', label='구스타프 3세', sub='스웨덴 왕 · 재위 1771–1792'),
- S(360.5, 367.3, 'coffeepot'),
+ S(360.5, 365.0, 'coffeepot'),
 ]
 _ALL = [s for s in _ALL if s]
 SCENES = [s for s in _ALL if os.path.exists(os.path.join(PH, s['key'] + '.jpg'))]
