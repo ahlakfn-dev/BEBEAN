@@ -152,9 +152,9 @@ C_GUI = Cam(-50.5, 1.6, 30)
 def m7(t):  # 파라(벨렝) → 카옌, 장교 파견
     im = bmap(C_GUI, ('Brazil',), True)
     era(im, t, 197.3, '1727년')
-    traveler(im, C_GUI, R_BEL_CAY, prog(t, 203.6, 206.4))
+    traveler(im, C_GUI, R_BEL_CAY, prog(t, 204.6, 206.6))
     place(im, C_GUI, BELEM, t, 198.6, '그랑파라', sub='브라질 북부 · 포르투갈령', dx=34, dy=30, size=46, r=13)
-    place(im, C_GUI, CAY, t, 204.8, '카옌', sub='프랑스령 기아나의 수도', dx=34, dy=-40, size=46, r=13)
+    place(im, C_GUI, CAY, t, 205.4, '카옌', sub='프랑스령 기아나의 수도', dx=34, dy=-40, size=46, r=13)
     return im
 
 def mP(t):  # 장교 팔레타(초상 자료가 없어 지도 위 이름으로)
@@ -265,14 +265,14 @@ def seven(im, t):  # 일곱 알(얼굴 옆 그림)
 def fullphoto(im, t, t0, key, big, small):
     base = Image.new('RGBA', (W, H), BG + (255,))
     im.alpha_composite(base)
-    box = card(im, t, t0, key, small, 640, 470, 760, 640, capsize=30)
+    box = card(im, t, t0, key, small, 560, 440, 760, 760, capsize=30)
     d = ImageDraw.Draw(im)
     lines = big.split('\n')
     for i, l in enumerate(lines):
         ti = t0 + 0.25 + i * 0.25
         if t < ti: continue
         s = ease((t - ti) / 0.3)
-        d.text((1130, 420 + i * 96 - (len(lines) - 1) * 48 + (1 - s) * 24), l, font=font('ExtraBold', 76), fill=INK, anchor='lm')
+        d.text((1010, 440 + i * 96 - (len(lines) - 1) * 48 + (1 - s) * 24), l, font=font('ExtraBold', 76), fill=INK, anchor='lm')
 
 MAPS = [(20.6, 25.55, m1), (39.3, 46.95, m2), (79.9, 87.9, m3), (135.0, 147.85, m4), (163.9, 176.7, m5),
         (181.0, 190.45, m6), (197.3, 207.3, m7), (219.8, 223.5, mP), (296.3, 308.7, m8), (336.8, 345.45, m9)]
@@ -295,11 +295,11 @@ def sub(im, t):
 def frame(t, boxes=None):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     done = False
-    for a, b, fn in MAPS:
-        if a <= t < b: im = fn(t); done = True; break
+    for a, b, key, big, small in FULL:   # 인물 초상(이름이 나올 때 3초)이 지도보다 먼저
+        if a <= t < b: fullphoto(im, t, a, key, big, small); done = True; break
     if not done:
-        for a, b, key, big, small in FULL:
-            if a <= t < b: fullphoto(im, t, a, key, big, small); done = True; break
+        for a, b, fn in MAPS:
+            if a <= t < b: im = fn(t); done = True; break
     if not done:
         for a, b, fn in EXTRA:
             if a <= t < b: fn(im, t)
