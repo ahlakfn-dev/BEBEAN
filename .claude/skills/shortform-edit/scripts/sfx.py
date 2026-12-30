@@ -16,6 +16,13 @@ for s in m.seg:                      # 숫자가 제자리에 들어오는 순�
         i=int(np.argmax((g-k)*d>=-1e-6));t=(s['f0']-1+i)
         if i and abs(g[i]-g[i-1])>1e-9:t-=abs(g[i]-k)/abs(g[i]-g[i-1])
         ev.append((t/FPS,'land' if k==s['to'] else 'tick',k))
+    if m.c.get('tick_on')=='sec':        # 값이 1씩만 움직이는 편(도징량 등): 시간 숫자가 한 칸 바뀔 때도 '틱'
+        S=dict(zip(m.G,m.Sec));h=np.array([m.sec(f) for f in range(s['f0']-1,s['f1']+1)]);e=S[s['to']];d=1 if e>S[s['from']] else -1
+        for k in range(S[s['from']]+d,e,d):
+            i=int(np.argmax((h-k)*d>=-1e-6));t=s['f0']-1+i
+            if i and abs(h[i]-h[i-1])>1e-9:t-=abs(h[i]-k)/abs(h[i]-h[i-1])
+            if all(abs(t/FPS-q[0])>.03 for q in ev):ev.append((t/FPS,'tick',f'{k}초'))
+        ev.sort(key=lambda q:q[0])
 def load(n):
     x=sp.run(['ffmpeg','-v','error','-i',f'{E}/{n}.wav','-ac','2','-ar',str(SR),'-f','f32le','-'],stdout=sp.PIPE,check=True).stdout;return np.frombuffer(x,'f4').reshape(-1,2).astype(float)
 def lv(x,w=.05):                      # 가장 큰 50ms 의 크기

@@ -9,7 +9,7 @@ n=int(q('stream=nb_frames'));w=int(q('stream=width'));k=w//1080;y,h=json.load(op
 for i in range(N):
     a,b=n*i//N,n*(i+1)//N
     g=sp.Popen([sys.executable,H,'pipe',C,K,str(a),str(b),str(k)],stdout=sp.PIPE)
-    ps.append((g,sp.Popen(['ffmpeg','-v','error','-y','-ss',f'{max(0,a-.5)/30:.5f}','-i',V,'-f','rawvideo','-pix_fmt','rgba','-s',f'{w}x{h*k}','-r','30','-i','-','-filter_complex',f'[0:v]setpts=PTS-STARTPTS[v];[v][1:v]overlay=0:{y*k}:format=auto,format=yuv420p[o]','-map','[o]','-frames:v',str(b-a),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','16','-r','30','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{T}/p{i}.mp4'],stdin=g.stdout)));g.stdout.close()
+    ps.append((g,sp.Popen(['ffmpeg','-v','error','-y','-ss',f'{max(0,a-30)/30:.5f}','-copyts','-i',V,'-f','rawvideo','-pix_fmt','rgba','-s',f'{w}x{h*k}','-r','30','-i','-','-filter_complex',f'[0:v]trim=start={max(0,a-.25)/30:.5f},setpts=N/30/TB[v];[v][1:v]overlay=0:{y*k}:format=auto,format=yuv420p[o]','-map','[o]','-frames:v',str(b-a),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','16','-r','30','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{T}/p{i}.mp4'],stdin=g.stdout)));g.stdout.close()
 assert all([f.wait()==0 and g.wait()==0 for g,f in ps])
 open(f'{T}/l.txt','w').write(''.join(f"file 'p{i}.mp4'\n" for i in range(N)))
 sp.run(['ffmpeg','-v','error','-n','-f','concat','-i',f'{T}/l.txt','-i',V,'-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',O],check=True)
