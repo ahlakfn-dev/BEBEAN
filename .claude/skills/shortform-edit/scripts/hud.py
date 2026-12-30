@@ -79,7 +79,7 @@ class Hud:
             else:w=s.dw*2+L(val[-1] if kind=='fixed' else val,uf)+4+padx*2;s.items.append((kind,val,x,w))
             x+=w+gap
         tot=x-gap;ox=c.get('row_cx',540)-tot/2;s.items=[(a,b,q+ox,w) for a,b,q,w in s.items];s.row=(ox,ox+tot)
-        s.cy=c['row_y']-s.y0;s.bh=c.get('box_h',74);s.base=s.static();s.star=s.mkstar()
+        s.cy=c['row_y']-s.y0;s.bh=c.get('box_h',74);s.base=s.static();s.star=s.mkstar();s.notes=s.mknotes()
     def new(s):return Image.new('RGBA',(W*S,s.H*S),(0,0,0,0))
     def txt(s,im,xy,tx,ff,fill,anchor,big=1):
         t=s.t;xy=(xy[0]*S,xy[1]*S)
@@ -122,6 +122,29 @@ class Hud:
         g=(yy-c+R)/(2*R);g=np.clip(g,0,1);body=np.dstack([np.full((n,n),255),252-g*62,205-g*165,np.asarray(m)]).astype('uint8')
         body=Image.fromarray(body,'RGBA');dark=Image.new('RGBA',(n,n),(120,64,0,0));dark.putalpha(ImageChops.subtract(m.filter(ImageFilter.MaxFilter(5)),m));body.alpha_composite(dark)
         return Image.fromarray(glow,'RGBA'),body
+    def mknotes(s):
+        """값마다 특징 단어. 별이 칸에 닿은 프레임에 나타나고, 떠나기 시작하면 사라진다."""
+        N=s.c.get('notes') or {};out=[];f=F(PD+'SemiBold.otf',s.c.get('note_size',37));h=s.c.get('note_h',60);px=17;gap=12;X=dict(zip(s.m.G,s.m.X))
+        for i,m in enumerate(s.m.seg):
+            ws=N.get(str(m['to']))
+            if not ws:continue
+            a=next(q for q in range(m['f0'],m['f1']+1) if s.m.x[q]==X[m['to']]);b=s.m.seg[i+1]['f0'] if i+1<len(s.m.seg) else len(s.m.x)+99
+            W_s=[f.getlength(w)/S+2*px for w in ws];tot=sum(W_s)+gap*(len(ws)-1);x=540-tot/2;chips=[]
+            assert tot<=1000,('특징 단어가 화면보다 넓음',ws,tot)
+            for w,q in zip(ws,W_s):
+                c=Image.new('RGBA',(int(q*S)+2,h*S+2),(0,0,0,0));d=ImageDraw.Draw(c);d.rounded_rectangle([0,0,int(q*S),h*S],10*S,fill=(8,12,14,225),outline=(90,100,108,255),width=2*S)
+                d.text((q*S/2,h*S/2),w,font=f,fill=(255,255,255,255),anchor='mm');chips.append((c,x));x+=q+gap
+            out.append((a,b,chips))
+        return out
+    def drawnotes(s,im,f):
+        for a,b,chips in s.notes:
+            if not a<=f<b+4:continue
+            for i,(c,x) in enumerate(chips):
+                k=min(1,max(0,(f-a-i*3+1)/7));k=1-(1-k)**3
+                if f>=b:k=max(0,1-(f-b+1)/4)          # 별이 떠나면 0.13초 만에 사라짐
+                if k<=0:continue
+                q=c.copy();q.putalpha(q.getchannel('A').point(lambda z:int(z*k)))
+                im.alpha_composite(q,(int(x*S),int((s.c['note_y']-s.y0-s.c.get('note_h',60)/2+(14*(1-k) if f<b else 0))*S)))
     def digits(s,im,f):
         t=s.t;h=s.bh/2;d=s.m.dirn(f)
         for k,v,x,w in s.items:
@@ -145,7 +168,7 @@ class Hud:
                 k_=150 if t.get('reel') else 38;yy=np.abs(np.linspace(-1,1,ih));sh=np.zeros((ih,iw,4),'uint8');sh[...,3]=(np.clip((yy-.35)/.65,0,1)**2*k_)[:,None]
                 sh=Image.fromarray(sh,'RGBA');m=Image.new('L',sh.size,0);ImageDraw.Draw(m).rounded_rectangle([0,0,iw-1,ih-1],t['r']*S,fill=255);sh.putalpha(ImageChops.multiply(sh.getchannel('A'),m));im.alpha_composite(sh,(int(x*S),int((s.cy-h+3)*S)))
     def frame(s,f):
-        im=s.base.copy();s.digits(im,f);ty=s.c['track_y']-s.y0;gl,bd=s.star;n=gl.size[0]
+        im=s.base.copy();s.digits(im,f);s.drawnotes(im,f);ty=s.c['track_y']-s.y0;gl,bd=s.star;n=gl.size[0]
         tt=f/FPS;x=s.m.x[f];v=s.m.x[f]-s.m.x[max(0,f-1)]
         for j in range(5,0,-1): # 지나온 자리에 빛 꼬리
             q=s.m.x[max(0,f-j)]
