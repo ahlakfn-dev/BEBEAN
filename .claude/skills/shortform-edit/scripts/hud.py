@@ -2,7 +2,7 @@
 """숏폼 편집 그래픽: 손가락을 따라가는 별 말 + 슬롯처럼 도는 숫자칸.
 사용:
   hud.py still 설정.json 디자인 초 출력.png            (투명 배경 한 장)
-  hud.py pipe  설정.json 디자인 시작초 끝초 > rgba      (1080 x BAND_H, 30fps)
+  hud.py pipe  설정.json 디자인 시작프레임 끝프레임 [배율1|2] > rgba   (배율 2 = 4K 원본용)
   hud.py log   설정.json                               (프레임별 별 위치·숫자)
 디자인: A~F
 숫자는 '별의 위치'에서만 계산한다. 별이 목표에 닿기 전에는 숫자도 목표에 닿지 않는다.
@@ -67,8 +67,8 @@ def reel(v,d):
 # ---------- 그리기 ----------
 def rr(d,b,r,**k):d.rounded_rectangle([q*S for q in b],r*S,**k)
 class Hud:
-    def __init__(s,c,key):
-        s.c=c;s.t=T[key];s.y0=c['band'][0];s.H=c['band'][1];s.m=Motion(c)
+    def __init__(s,c,key,out=1):
+        s.out=out;s.c=c;s.t=T[key];s.y0=c['band'][0];s.H=c['band'][1];s.m=Motion(c)
         t=s.t;f=F(t['font'],t['size']);nf=F(t['num'],t['nsize']);uf=F(t.get('unit',t['num']),t['nsize']*(.95 if 'unit' in t else 1))
         L=lambda x,ff:ff.getlength(x)/S
         s.nf,s.uf=nf,uf;s.items=[];x=0;gap=16;padx=16
@@ -78,7 +78,7 @@ class Hud:
             else:w=s.dw*2+L(val,uf)+4+padx*2;s.items.append((kind,val,x,w))
             x+=w+gap
         tot=x-gap;ox=c.get('row_cx',540)-tot/2;s.items=[(a,b,q+ox,w) for a,b,q,w in s.items];s.row=(ox,ox+tot)
-        s.cy=c['row_y']-s.y0;s.bh=74;s.base=s.static();s.star=s.mkstar()
+        s.cy=c['row_y']-s.y0;s.bh=c.get('box_h',74);s.base=s.static();s.star=s.mkstar()
     def new(s):return Image.new('RGBA',(W*S,s.H*S),(0,0,0,0))
     def txt(s,im,xy,tx,ff,fill,anchor,big=1):
         t=s.t;xy=(xy[0]*S,xy[1]*S)
@@ -150,10 +150,10 @@ class Hud:
                 g=gl.copy();g.putalpha(g.getchannel('A').point(lambda z:int(z*(.42-.07*j))));im.alpha_composite(g,(int(q*S-n/2),int(ty*S-n/2)))
         pu=.8+.2*math.sin(tt*2*math.pi*1.1)
         g=gl.copy();g.putalpha(g.getchannel('A').point(lambda z:int(min(255,z*(pu+min(.2,abs(v)/60))))));p=(int(round(x*S-n/2)),int(ty*S-n/2));im.alpha_composite(g,p);im.alpha_composite(bd,p)
-        im=im.resize((W,s.H),Image.LANCZOS)
+        im=im if s.out==S else im.resize((W*s.out,s.H*s.out),Image.LANCZOS)
         a0=s.c.get('appear',0)*FPS;k=min(1,max(0,(f-a0+1)/8)) if a0 else 1
         if k<1:
-            k=1-(1-k)**3;o=Image.new('RGBA',im.size,(0,0,0,0));im.putalpha(im.getchannel('A').point(lambda z:int(z*k)));o.paste(im,(0,int(24*(1-k))));im=o
+            k=1-(1-k)**3;o=Image.new('RGBA',im.size,(0,0,0,0));im.putalpha(im.getchannel('A').point(lambda z:int(z*k)));o.paste(im,(0,int(24*s.out*(1-k))));im=o
         return im
 def nudge(t,H):return 0
 if __name__=='__main__':
@@ -163,5 +163,5 @@ if __name__=='__main__':
         for f in range(len(m.x)):print(f,round(f/FPS,2),round(m.x[f],1),round(m.g(f),2),m.sec(f) and round(m.sec(f),2))
     elif sys.argv[1]=='still':Hud(c,sys.argv[3]).frame(int(float(sys.argv[4])*FPS)).save(sys.argv[5])
     else:
-        h=Hud(c,sys.argv[3])
-        for f in range(int(float(sys.argv[4])*FPS),int(float(sys.argv[5])*FPS)):sys.stdout.buffer.write(h.frame(min(f,len(h.m.x)-1)).tobytes())
+        h=Hud(c,sys.argv[3],int(sys.argv[6]) if len(sys.argv)>6 else 1)
+        for f in range(int(sys.argv[4]),int(sys.argv[5])):sys.stdout.buffer.write(h.frame(min(f,len(h.m.x)-1)).tobytes())
