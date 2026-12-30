@@ -167,19 +167,27 @@ class Hud:
             if t.get('reel') or t.get('glow') is None and not t.get('edge'):
                 k_=150 if t.get('reel') else 38;yy=np.abs(np.linspace(-1,1,ih));sh=np.zeros((ih,iw,4),'uint8');sh[...,3]=(np.clip((yy-.35)/.65,0,1)**2*k_)[:,None]
                 sh=Image.fromarray(sh,'RGBA');m=Image.new('L',sh.size,0);ImageDraw.Draw(m).rounded_rectangle([0,0,iw-1,ih-1],t['r']*S,fill=255);sh.putalpha(ImageChops.multiply(sh.getchannel('A'),m));im.alpha_composite(sh,(int(x*S),int((s.cy-h+3)*S)))
+    def intro(s,im,f):
+        """첫 대사 뒤에 스르르 나타남: 숫자 줄(0.9초) -> 말판이 왼쪽부터 번지듯(1.1초) -> 별(0.7초). 돌려주는 값: 그림, 별의 진하기"""
+        a=s.c.get('appear_frame',0);e=lambda q,n:smooth(min(1,max(0,(f-a-q+1)/n)))
+        if not a or f>=a+60:return im,1
+        k1,k2,k3=e(0,27),e(14,33),e(36,21);sp=int((s.c['row_y']+s.c.get('box_h',74)/2+3-s.y0)*S)
+        arr=np.asarray(im).astype('float32');x=np.arange(W*S)/S
+        arr[:sp,:,3]*=k1;arr[sp:,:,3]*=np.clip((k2*(W+260)-x)/260,0,1)[None]
+        im=Image.fromarray(arr.astype('uint8'),'RGBA')
+        return im,k3
     def frame(s,f):
-        im=s.base.copy();s.digits(im,f);s.drawnotes(im,f);ty=s.c['track_y']-s.y0;gl,bd=s.star;n=gl.size[0]
+        im=s.base.copy();s.digits(im,f);s.drawnotes(im,f);im,ks=s.intro(im,f);ty=s.c['track_y']-s.y0;gl,bd=s.star;n=gl.size[0]
         tt=f/FPS;x=s.m.x[f];v=s.m.x[f]-s.m.x[max(0,f-1)]
         for j in range(5,0,-1): # 지나온 자리에 빛 꼬리
             q=s.m.x[max(0,f-j)]
-            if abs(q-x)>2:
+            if abs(q-x)>2 and ks==1:
                 g=gl.copy();g.putalpha(g.getchannel('A').point(lambda z:int(z*(.42-.07*j))));im.alpha_composite(g,(int(q*S-n/2),int(ty*S-n/2)))
         pu=.8+.2*math.sin(tt*2*math.pi*1.1)
-        g=gl.copy();g.putalpha(g.getchannel('A').point(lambda z:int(min(255,z*(pu+min(.2,abs(v)/60))))));p=(int(round(x*S-n/2)),int(ty*S-n/2));im.alpha_composite(g,p);im.alpha_composite(bd,p)
+        g=gl.copy();g.putalpha(g.getchannel('A').point(lambda z:int(min(255,z*(pu+min(.2,abs(v)/60))))));p=(int(round(x*S-n/2)),int(ty*S-n/2))
+        if ks<1:g,bd=[(lambda q:(q.putalpha(q.getchannel('A').point(lambda z:int(z*ks))),q)[1])(q.copy()) for q in (g,bd)]
+        if ks>0:im.alpha_composite(g,p);im.alpha_composite(bd,p)
         im=im if s.out==S else im.resize((W*s.out,s.H*s.out),Image.LANCZOS)
-        a0=s.c.get('appear',0)*FPS;k=min(1,max(0,(f-a0+1)/8)) if a0 else 1
-        if k<1:
-            k=1-(1-k)**3;o=Image.new('RGBA',im.size,(0,0,0,0));im.putalpha(im.getchannel('A').point(lambda z:int(z*k)));o.paste(im,(0,int(24*s.out*(1-k))));im=o
         return im
 def nudge(t,H):return 0
 if __name__=='__main__':
