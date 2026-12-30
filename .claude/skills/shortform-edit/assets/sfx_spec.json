@@ -1,0 +1,4 @@
+{"sounds":[
+ {"name":"tick","want":"a bright dry soft tick","sound":"tick/key","n":12},
+ {"name":"land","want":"a knock on a wooden block, soft","sound":"knock/wood","n":4}
+]}
