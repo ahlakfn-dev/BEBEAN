@@ -74,8 +74,9 @@ class Hud:
         s.nf,s.uf=nf,uf;s.items=[];x=0;gap=16;padx=16
         s.dw=max(L(q,nf) for q in '0123456789')
         for kind,val in c['row']:
+            if kind=='gap':x+=val;continue
             if kind=='text':w=L(val,f);s.items.append((kind,val,x,w))
-            else:w=s.dw*2+L(val,uf)+4+padx*2;s.items.append((kind,val,x,w))
+            else:w=s.dw*2+L(val[-1] if kind=='fixed' else val,uf)+4+padx*2;s.items.append((kind,val,x,w))
             x+=w+gap
         tot=x-gap;ox=c.get('row_cx',540)-tot/2;s.items=[(a,b,q+ox,w) for a,b,q,w in s.items];s.row=(ox,ox+tot)
         s.cy=c['row_y']-s.y0;s.bh=c.get('box_h',74);s.base=s.static();s.star=s.mkstar()
@@ -125,11 +126,13 @@ class Hud:
         t=s.t;h=s.bh/2;d=s.m.dirn(f)
         for k,v,x,w in s.items:
             if k=='text':continue
-            val=s.m.g(f) if k=='main' else s.m.sec(f);a,b,p=reel(val,d)
+            if k=='fixed':val=prev=float(v[:-1]);v=v[-1]   # 안 바뀌는 값(예: 도징량 19g)
+            else:
+                q=max(0,f-1);val,prev=(s.m.g(f),s.m.g(q)) if k=='main' else (s.m.sec(f),s.m.sec(q))
+            a,b,p=reel(val,d)
             iw,ih=int(w*S),int((s.bh-6)*S);cell=Image.new('RGBA',(iw,ih),t['boxtext'][:3]+(0,));dc=ImageDraw.Draw(cell);nx=(16+s.dw*2)*S;H=ih
             for num,off in ((a,p*H),(b,(p-1)*H)): # 아래로 내려가고 위에서 나온다
                 for i,ch in enumerate(f'{num:02d}'):dc.text(((16+s.dw*(i+.5))*S,H/2+off),ch,font=s.nf,fill=t['boxtext'],anchor='mm')
-            prev=s.m.g(max(0,f-1)) if k=='main' else s.m.sec(max(0,f-1))
             sp=abs(val-prev)*H                       # 손가락이 빠를수록 세로로 번짐
             if sp>.05*H:
                 n=max(1,int(min(sp*.35,H*.22)));arr=np.asarray(cell).astype('float32');al=arr[...,3];acc=sum(np.roll(al,j-n//2,0) for j in range(0,n,2))/len(range(0,n,2));arr[...,3]=acc;cell=Image.fromarray(arr.astype('uint8'),'RGBA')
