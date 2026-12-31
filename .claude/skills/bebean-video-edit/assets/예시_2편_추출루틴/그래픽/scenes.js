@@ -77,7 +77,7 @@ boiler:{a:1178.4,b:1205.9,f:t=>panel(t,1178.4,1205.9,'열교환식 싱글 보일
  if(t>1192.1)0;tag(552,150,'물 흘리기',{al:'r',sz:28,c:C.yel,k:O(t,1192.1,1192.4)*(1-P(t,1201.5,1201.8))})
 })},
 
-imp:{a:1338.4,b:1361.3,f:t=>panel(t,1338.4,1361.3,'머신 안쪽 유량계',()=>{
+imp:{a:1338.4,b:1356.2,f:t=>panel(t,1338.4,1356.2,'머신 안쪽 유량계',()=>{
  const k=P(t,1341.3,1350.4),e=k,n=Math.round(100*e),on=t>1341.3&&k<1,ang=e*100*.55;
  const X=290,Y=270;
  // 관
@@ -109,7 +109,7 @@ function cupScene(t){const X=225,w=250,d=130,Yb=520;
  const h=q=>{const s=one?S(t,905.6,908.6):0;let v=mix(un(q)+(one?(1-s)*24*Math.sin(q*14):0),flat(q),one?0:S(t,927,936.3));v+=slosh*(q-.5)*-1.0;return Math.max(14,v*(1-.35*vs))};
  const uv=i=>{const u0=rnd(i),u1=rnd(i+4000),v0=rnd(i+999),v1=rnd(i+5000),a=.75*rnd(i+77),k=S(mixk,a,a+.25);return[mix(u0,u1,k),mix(v0,v1,k)]};
  const tone=i=>rnd(i)<.5?C.cofL:C.cofD;
- g.save();g.translate(dx,dy);const pv=[X,430];g.translate(...pv);g.rotate(Math.PI*(1-fl));g.translate(-pv[0],-pv[1]);
+ g.save();g.translate(dx,dy);const pv=[X,430];g.translate(...pv);g.rotate(Math.PI*(1-fl));{const z=1-.3*Math.sin(Math.PI*fl);g.scale(z,z)}g.translate(-pv[0],-pv[1]);
  const B=Yb+d,L=X-w/2,R=X+w/2;
  // 컵(뒤쪽)
  const cy=Yb-250-lift*560;g.save();g.globalAlpha*=1-.0*lift;rr(L-6,cy,w+12,252,16);g.fillStyle='rgba(225,232,238,.55)';g.fill();g.restore();
@@ -119,7 +119,7 @@ function cupScene(t){const X=225,w=250,d=130,Yb=520;
  g.beginPath();g.moveTo(L-6,cy+252);g.lineTo(L-6,cy+16);g.quadraticCurveTo(L-6,cy,L+10,cy);g.lineTo(R-10,cy);g.quadraticCurveTo(R+6,cy,R+6,cy+16);g.lineTo(R+6,cy+252);g.lineWidth=19;g.strokeStyle=C.ink;g.lineCap='round';g.stroke();g.lineWidth=9;g.strokeStyle=C.dark;g.stroke();
  g.restore();
  if(one){if(t>906.1&&t<908.9){arrow(X-20,212,X-120,212);arrow(X+20,212,X+120,212)}
-  tag(552,150,'한쪽에만 쌓임',{al:'r',sz:30,c:C.yel,k:O(t,912.7,913)});if(t>912.7)arrow(X+88,250,X+88,330);}
+  tag(552,150,'한쪽에만 쌓임',{al:'r',sz:30,c:C.yel,k:O(t,912.7,913)});if(t>912.7){const q=9*Math.sin(t*6);if(t>918.8&&t<920.3)arrow(X-84,430+q,X-84,540+q);else arrow(X+88,240+q,X+88,325+q)}}
  else{if(t>926.8&&t<929.7){arrow(500,300,500,200);arrow(500,340,500,440)}
   if(t>931.7&&t<936.3){arrow(X-20,212,X-120,212);arrow(X+20,212,X+120,212)}
   tag(552,150,'고르게 섞임',{al:'r',sz:30,c:C.yel,k:O(t,937.9,938.2)})}

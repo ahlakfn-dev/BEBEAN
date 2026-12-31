@@ -40,7 +40,7 @@ function bed(L,R,base,h,{fly=()=>0,uv=i=>[rnd(i),rnd(i+999)],tone=i=>rnd(i*3)<.5
 function drop(x,y,r,c=C.cold){g.beginPath();g.moveTo(x,y-r*1.7);g.bezierCurveTo(x+r*.4,y-r*.8,x+r,y-r*.2,x+r,y+r*.2);g.arc(x,y+r*.2,r,0,Math.PI);g.bezierCurveTo(x-r,y-r*.2,x-r*.4,y-r*.8,x,y-r*1.7);fs(c,4)}
 // 흐르는 물줄기
 function flow(p,w,c,t,dash=true){g.save();g.lineJoin='round';g.lineCap='round';g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.lineWidth=w+9;g.strokeStyle=C.ink;g.stroke();g.lineWidth=w;g.strokeStyle=c;g.stroke();if(dash){g.setLineDash([16,26]);g.lineDashOffset=-t*190;g.lineWidth=w*.28;g.strokeStyle='rgba(255,255,255,.75)';g.stroke()}g.restore()}
-function panel(t,a,b,title,body){g.clearRect(0,0,640,860);const k=O(t,a,a+.3)*(1-P(t,b-.15,b));if(k<=0)return;g.save();g.globalAlpha=k;g.translate(20,20+24*(1-O(t,a,a+.3)));
+function panel(t,a,b,title,body){g.clearRect(0,0,640,860);const k=O(t,a,a+.3)*(1-P(t,b-.15,b));if(k<=0)return;g.save();g.globalAlpha=k;if(window.SMALL)g.scale(SMALL,SMALL);g.translate(20,20+24*(1-O(t,a,a+.3)));
  rr(7,8,580,800,30);g.fillStyle=C.ink;g.fill();rr(0,0,580,800,30);g.fillStyle=C.blue;g.fill();g.save();g.clip();body();g.restore();rr(0,0,580,800,30);fs(null,8);tag(290,26,title,{al:'c',sz:36});g.restore()}
 
 function cup(cx,y,f,c){g.beginPath();g.arc(cx+88,y+40,26,0,7);fs(null,18);g.lineWidth=8;g.strokeStyle=C.white;g.stroke();const sh=()=>{g.beginPath();g.moveTo(cx-86,y);g.lineTo(cx+86,y);g.bezierCurveTo(cx+80,y+80,cx+50,y+92,cx,y+92);g.bezierCurveTo(cx-50,y+92,cx-80,y+80,cx-86,y);g.closePath()};
