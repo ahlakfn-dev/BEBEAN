@@ -10,5 +10,5 @@ while len(q:=p.stdout.read(960*540*3))==960*540*3:
         if y1<0 or x0>1920:continue
         c+=1
         o=order.now(round(t*30));e=o[1] if o else 0
-        if x0<e and x1>36 and y0<68 and y1>18:bad.append((t,int(x0),int(y0),int(x1),int(y1),round(float(v[14]),2)))
+        if x0<e and x1>36 and y0<74 and y1>14:bad.append((t,int(x0),int(y0),int(x1),int(y1),round(float(v[14]),2)))
 print('장',n,'얼굴',c,'닿음',bad)
