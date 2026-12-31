@@ -66,6 +66,7 @@ def reel(v,d):
 
 # ---------- 그리기 ----------
 def rr(d,b,r,**k):d.rounded_rectangle([q*S for q in b],r*S,**k)
+DOT=11 # 소수점 자리 폭. 설정에 "div":10 이면 값은 10배 정수(25)로 적고 화면엔 2.5로 보인다
 class Hud:
     def __init__(s,c,key,out=1):
         s.out=out;s.c=c;s.t=T[key];s.y0=c['band'][0];s.H=c['band'][1];s.m=Motion(c)
@@ -76,7 +77,7 @@ class Hud:
         for kind,val in c['row']:
             if kind=='gap':x+=val;continue
             if kind=='text':w=L(val,f);s.items.append((kind,val,x,w))
-            else:w=s.dw*2+L(val[-1] if kind=='fixed' else val,uf)+4+padx*2;s.items.append((kind,val,x,w))
+            else:w=s.dw*2+(DOT if kind=='main' and c.get('div') else 0)+L(val[-1] if kind=='fixed' else val,uf)+4+padx*2;s.items.append((kind,val,x,w))
             x+=w+gap
         tot=x-gap;ox=c.get('row_cx',540)-tot/2;s.items=[(a,b,q+ox,w) for a,b,q,w in s.items];s.row=(ox,ox+tot)
         s.cy=c['row_y']-s.y0;s.bh=c.get('box_h',74);s.base=s.static();s.star=s.mkstar();s.notes=s.mknotes()
@@ -111,7 +112,7 @@ class Hud:
         for x,g in zip(X,s.m.G):
             r=11;sh=s.new();ImageDraw.Draw(sh).ellipse([(x-r-2)*S,(ty-r)*S,(x+r+2)*S,(ty+r+4)*S],fill=(0,0,0,170));im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3*S)))
             ImageDraw.Draw(im).ellipse([(x-r)*S,(ty-r)*S,(x+r)*S,(ty+r)*S],fill=t['label'],outline=t.get('stroke') or (0,0,0,120),width=2*S)
-            s.txt(im,(x,s.c['label_y']-s.y0),f"{g}{s.c['unit']}",lf,t['label'],'mm',0)
+            s.txt(im,(x,s.c['label_y']-s.y0),f"{g/s.c.get('div',1):g}{s.c['unit']}",lf,t['label'],'mm',0)
         return im
     def mkstar(s):
         n=150*S;c=n/2;R=30*S;im=Image.new('RGBA',(n,n),(0,0,0,0))
@@ -152,13 +153,16 @@ class Hud:
             if k=='fixed':val=prev=float(v[:-1]);v=v[-1]   # 안 바뀌는 값(예: 도징량 19g)
             else:
                 q=max(0,f-1);val,prev=(s.m.g(f),s.m.g(q)) if k=='main' else (s.m.sec(f),s.m.sec(q))
-            a,b,p=reel(val,d)
-            iw,ih=int(w*S),int((s.bh-6)*S);cell=Image.new('RGBA',(iw,ih),t['boxtext'][:3]+(0,));dc=ImageDraw.Draw(cell);nx=(16+s.dw*2)*S;H=ih
+            up=1 if k!='sub' or s.m.Sec[-1]>=s.m.Sec[0] else -1    # 값과 초가 반대로 가면(분쇄도) 굴림 방향도 반대
+            dot=DOT if k=='main' and s.c.get('div') else 0
+            a,b,p=reel(val,d*up)
+            iw,ih=int(w*S),int((s.bh-6)*S);cell=Image.new('RGBA',(iw,ih),t['boxtext'][:3]+(0,));dc=ImageDraw.Draw(cell);nx=(16+s.dw*2+dot)*S;H=ih
             for num,off in ((a,p*H),(b,(p-1)*H)): # 아래로 내려가고 위에서 나온다
-                for i,ch in enumerate(f'{num:02d}'):dc.text(((16+s.dw*(i+.5))*S,H/2+off),ch,font=s.nf,fill=t['boxtext'],anchor='mm')
+                for i,ch in enumerate(f'{num:02d}'):dc.text(((16+s.dw*(i+.5)+dot*i)*S,H/2+off),ch,font=s.nf,fill=t['boxtext'],anchor='mm')
             sp=abs(val-prev)*H                       # 손가락이 빠를수록 세로로 번짐
             if sp>.05*H:
                 n=max(1,int(min(sp*.35,H*.22)));arr=np.asarray(cell).astype('float32');al=arr[...,3];acc=sum(np.roll(al,j-n//2,0) for j in range(0,n,2))/len(range(0,n,2));arr[...,3]=acc;cell=Image.fromarray(arr.astype('uint8'),'RGBA')
+            if dot:q=16+s.dw+dot/2;y=H/2/S+t['nsize']/2-3;ImageDraw.Draw(cell).ellipse([(q-3.5)*S,(y-7)*S,(q+3.5)*S,y*S],fill=t['boxtext'])
             if t.get('unit'):ImageDraw.Draw(cell).text((nx+4*S,H/2+nudge(t,H)),v,font=s.uf,fill=t['boxtext'],anchor='lm')
             else:ImageDraw.Draw(cell).text((nx+4*S,H/2),v,font=s.uf,fill=t['boxtext'],anchor='lm')
             if t.get('glow'):
