@@ -10,7 +10,7 @@ T='''
 116.0 119.9 | .40 .68 1.8 | 완드 집어넣기
 125.27 128.5 | .57 .42 1.7 | 도징컵 > 127.3 .52 .65 1.9
 128.5 132.9 | .54 .70 2.2 | 저울 영점 숫자
-133.3 139.6 | .25 .56 1.9 | 원두 받기
+133.3 138.4 | .25 .56 1.9 | 원두 받기
 140.4 150.2 | .54 .64 2.0 | 저울 숫자 21.1g에서 20g 맞추기
 150.6 157.6 | .58 .42 1.8 | 바스켓 물기 닦기 > 153.6 .48 .72 1.8
 157.6 167.6 | .66 .33 1.6 | 도징컵 뒤집어 흔들기 > 159.6 .61 .48 1.7 > 161.6 .59 .58 1.8
@@ -57,7 +57,7 @@ T='''
 585.4 587.4 | .24 .45 2.2 | 원두 더 받기
 587.6 592.6 | .50 .54 2.6 | 저울 숫자 20.8g
 594.6 597.4 | .55 .42 2.0 | 숟가락
-598.23 610.9 | .47 .50 2.2 | 원두 덜어서 19.5g 맞추기
+598.23 609.0 | .47 .50 2.2 | 원두 덜어서 19.5g 맞추기
 612.57 617.0 | .54 .61 1.7 | 한쪽에 쌓인 원두
 626.0 637.0 | .57 .66 1.6 | 손가락으로 톡톡 치기
 642.7 646.0 | .54 .42 1.4 | 레벨링 툴 모양
@@ -93,7 +93,7 @@ T='''
 1004.6 1010.8 | .50 .68 1.8 | 한쪽만 빽빽한 바스켓
 1037.27 1039.1 | .60 .52 1.9 | 침칠봉
 1039.13 1041.9 | .56 .50 1.4 | 침칠봉 바늘
-1083.0 1089.7 | .53 .59 1.8 | 침칠봉
+1083.0 1089.7 | .56 .45 1.35 | 침칠봉
 1089.8 1094.5 | .52 .56 1.8 | 돌리는 침칠봉
 1097.4 1103.9 | .70 .46 1.5 | 침칠봉 돌리기
 1108.6 1116.6 | .70 .45 1.5 | 도징링과 침칠봉
@@ -132,18 +132,26 @@ def card(t):
 def win(sx,sy,z,c):
     w=1/z;px={'L':.65,'R':.36,'S':.5,None:.5}[c]
     return min(max(sx-px*w,0),1-w),min(max(sy-.47*w,0),1-w),w
-Z=[]
-for l in T.strip().split('\n'):
+# v2: 크게 확대할 것만 남긴다(번호는 v1 표의 1부터 세는 번호). 나머지는 5초 이상이면 5%만 천천히, 그보다 짧으면 전체 화면 그대로
+KEEP={2,4,6,11,12,15,16,20,21,25,27,34,37,40,43,45,47,48,50,52,54,56,58,59,60,62,64,66,68,69,71,73,75,76,80,82,87,88,90,94,98,99,100,101,102,105,107,108,111,112,115,116,119}
+SOFT=1.05
+Z=[];FULLED=[]
+for no,l in enumerate( T.strip().split('\n'),1):
     p,q,r=[x.strip() for x in l.split('|')];a,b=map(float,p.split());rs=[x.strip() for x in r.split('>')]
     K=[(a,)+tuple(map(float,q.split()))]+[tuple(map(float,x.split())) for x in rs[1:]]
-    Z.append(dict(a=a,b=b,K=K,name=rs[0]))
+    K=K[:1]   # 따라다니는 움직임 없음
+    if no==16:K=[(a,.37,.74,1.9)]
+    if no not in KEEP:
+        if b-a<5:FULLED.append((no,a,b,rs[0]));continue
+        K=[(a,K[0][1],K[0][2],SOFT)]
+    Z.append(dict(a=a,b=b,K=K,name=rs[0],no=no,soft=no not in KEEP))
 near=lambda t:min(CUT,key=lambda c:abs(c-t))
 for i,z in enumerate(Z):
     for k in'ab':
         c=near(z[k]);z['hard'+k]=False
         if abs(c-z[k])<=.45:z[k]=c;z['hard'+k]=True
+    z['E']=36 if z['soft'] else 13
     z['fa']=round(z['a']*FPS);z['fb']=round(z['b']*FPS)
-E=13
 ez=lambda x:0 if x<=0 else 1 if x>=1 else x*x*(3-2*x)
 mix=lambda p,q,k:tuple(x+(y-x)*k for x,y in zip(p,q))
 FULL=(0.,0.,1.)
@@ -163,10 +171,14 @@ def build():
                 src=FULL
                 if z['join']:
                     q=Z[i-1];src=win(*q['K'][-1][1:],card(q['b']-.2))
-                cur=mix(src,cur,ez((f-z['fa']+1)/E))
-            if not z['hardb'] and not nj:cur=mix(FULL,cur,ez((fb-f)/E))
+                cur=mix(src,cur,ez((f-z['fa']+1)/z['E']))
+            if not z['hardb'] and not nj:cur=mix(FULL,cur,ez((fb-f)/z['E']))
             W[f]=cur
     return W
 if __name__=='__main__':
-    W=build();print(len(Z),'곳',round(len(W)/FPS),'초');g=[Z[i+1]['a']-Z[i]['b'] for i in range(len(Z)-1)];print('겹침',[(Z[i]['a'],round(x,2)) for i,x in enumerate(g) if x<0],'이어짐',sum(z['join'] for z in Z))
-    print('긴 확대',[(z['a'],round(z['b']-z['a'])) for z in Z if z['b']-z['a']>13]);print('가장 긴 전체화면',sorted([(round(x),round(Z[i]['b'])) for i,x in enumerate(g)])[-6:])
+    W=build();B=[z for z in Z if not z['soft']];d=lambda q:round(sum(z['fb']-z['fa'] for z in q)/FPS)
+    print('크게',len(B),'곳',d(B),'초 / 5%',len(Z)-len(B),'곳',d([z for z in Z if z['soft']]),'초 / 전체 화면으로 되돌림',len(FULLED))
+    print('겹침',sum(Z[i+1]['fa']<Z[i]['fb'] for i in range(len(Z)-1)),'이어짐',[(p['no'],q['no']) for p,q in zip(Z,Z[1:]) if q['join']])
+    print('크게 확대가 1.5초 안에 이어지는 곳',[(p['no'],q['no'],round(q['a']-p['b'],1)) for p,q in zip(B,B[1:]) if q['a']-p['b']<1.5])
+    # 컷도 아닌데 한 프레임에 화면이 튀는 곳
+    c={round(x*FPS) for x in CUT};print('튐',[f for f in range(1,43809) if f not in c and max(abs(x-y) for x,y in zip(W.get(f,FULL),W.get(f-1,FULL)))>.09])
