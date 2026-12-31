@@ -14,12 +14,14 @@ for t,k,w in C:
     if k in MAXL and len(x)>MAXL[k]*SR:x=x[:int(MAXL[k]*SR)].copy();n=int(.35*SR if MAXL[k]>1 else .15*SR);x[-n:]*=np.linspace(1,0,n)[:,None]**2
     if k in('beans','water','coffee','steam','boil'):n=int(.06*SR);x=x.copy();x[:n]*=np.linspace(0,1,n)[:,None]
     z=v[max(0,int((t-1)*SR)):int((t+1.5)*SR)];n5=int(.05*SR);e=10*np.log10((z[:len(z)//n5*n5]**2).mean(1).reshape(-1,n5).mean(1)+1e-12);e=e[e>e.max()-25];vo=float(np.median(e))
-    x=x*10**((min(LV.get(k,-28),vo-10)-lev(x))/20);pk=int(np.argmax(np.abs(x).max(1)))/SR   # 그 자리 목소리보다 늘 10dB 이상 작게
+    x=x*10**(((vo-1 if k[:4]=='zoom' else min(LV.get(k,-28),vo-10))-lev(x))/20);pk=int(np.argmax(np.abs(x).max(1)))/SR   # 그 자리 목소리보다 늘 10dB 이상 작게
     st=t-pk if k[:4]=='zoom' else t+.1-pk if k in('title','card','swish') else t
     a=max(0,int(st*SR));n=min(len(x),L-a);tr[a:a+n]+=x[:n]
     if k[:4]=='zoom':ZT[a:a+n]+=x[:n]
     rows.append((t,k,f.split('/')[-1],w,vo-lev(x)))
 G=10**(-2.3/20);mx=(v+tr)*G
+from scipy.ndimage import minimum_filter1d,uniform_filter1d   # 꼭대기만 -1dBFS로 누른다(넘는 순간 앞뒤 몇 ms만)
+C1=10**(-1.05/20);g=np.minimum(1,C1/np.maximum(np.abs(mx).max(1),1e-9));g=uniform_filter1d(minimum_filter1d(g,481),241);print('눌린 시간 초',round(float((g<.999).sum()/SR),2),'가장 많이 눌린 dB',round(float(20*np.log10(g.min())),2));mx=mx*g[:,None]
 sf.write('클로즈업트랙.wav',ZT*G,SR,subtype='PCM_24');sf.write('효과음트랙.wav',tr*G,SR,subtype='PCM_24');sf.write('섞은소리.wav',mx,SR,subtype='PCM_24')
 open('효과음목록.txt','w').write('\n'.join(f'{int(t//60)}:{t%60:05.2f}\t{k}\t{f}\t{w}\t목소리가 {d:.1f}dB 큼' for t,k,f,w,d in rows))
 g=np.array([r[4] for r in rows]);print(len(rows),'개, 10분에',round(len(rows)/(L/SR)*600),dict(cnt));print('같은 종류 연달아',sum(a[1]==b[1] for a,b in zip(rows,rows[1:])),'가장 짧은 간격',round(min(b[0]-a[0] for a,b in zip(rows,rows[1:])),2))

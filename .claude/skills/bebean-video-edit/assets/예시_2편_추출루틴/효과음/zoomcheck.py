@@ -1,5 +1,5 @@
 import soundfile as sf,numpy as np,sys
-z,sr=sf.read('클로즈업트랙.wav');o,_=sf.read('효과음트랙_v2.wav');n,_=sf.read('효과음트랙.wav');print('클로즈업 소리를 빼면 이전과 차이',np.abs(n-z-o).max())
+z,sr=sf.read('클로즈업트랙.wav');o,_=sf.read('효과음트랙_v3.wav');n,_=sf.read('효과음트랙.wav');print('클로즈업 소리를 빼면 이전과 차이',np.abs((n-z)-(o-sf.read('클로즈업트랙_v3.wav')[0])).max())
 sys.path.insert(0,'../05_확대');import zooms as q
 W=q.build();c=0;d=[]
 for b in [x for x in q.Z if not x['soft']]:
