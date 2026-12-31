@@ -1,4 +1,4 @@
-# 왼쪽 위 진행순서 줄과, 순서가 바뀔 때 가운데 크게 뜨는 제목(어두운 배경 + 꿈틀거리는 글자). YUV 프레임에 바로 그린다.
+# 왼쪽 위 진행순서 줄과, 순서가 바뀔 때 가운데 크게 뜨는 제목(어두운 배경 + 흰 글자, 움직임 없음). YUV 프레임에 바로 그린다.
 import numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 P='/usr/local/share/fonts/pretendard/Pretendard-'
@@ -32,22 +32,12 @@ def now(f):
     c=[i for i,q in enumerate(SEC) if q[0]<=f]
     return BAR[c[-1]][short(f)] if c else None
 TF=ImageFont.truetype(P+'ExtraBold.otf',132);TH,TY=360,360
-def title(t,k):
-    # 글자마다 따로 기울고 오르내리며, 획도 물결처럼 휜다
-    W=ImageDraw.Draw(Image.new('L',(8,8))).textlength(t,font=TF);x=960-W/2;L=np.zeros((TH,1920),np.float32);s=k/30
-    pop=1 if k>=IN else .82+.18*(1-(1-k/IN)**3)
-    for i,ch in enumerate(t):
-        w=TF.getlength(t[:i+1])-TF.getlength(t[:i]);g=Image.new('L',(1920,TH))
-        if ch!=' ':
-            ImageDraw.Draw(g).text((x,TH/2),ch,font=TF,fill=255,anchor='lm')
-            a=5*np.sin(2*np.pi*1.5*s+i*2.1);dy=9*np.sin(2*np.pi*1.8*s+i*1.3);z=1+.05*np.sin(2*np.pi*2.1*s+i*2.7)
-            M=cv2.getRotationMatrix2D((x+w/2,TH/2),a,z);M[1,2]+=dy
-            L=np.maximum(L,cv2.warpAffine(np.asarray(g),M,(1920,TH),flags=cv2.INTER_CUBIC))
-        x+=w
-    Y,X=np.mgrid[0:TH,0:1920].astype(np.float32);p=2*np.pi
-    dx=4.5*np.sin(p*(Y/70+1.6*s))+3*np.sin(p*(X/95-1.1*s+Y/150));dy=4.5*np.sin(p*(X/80+1.4*s))+2.5*np.sin(p*(Y/60-1.7*s))
-    cx=(X-960)/pop+960;cy=(Y-TH/2)/pop+TH/2
-    return np.clip(cv2.remap(L,(cx+dx).astype(np.float32),(cy+dy).astype(np.float32),cv2.INTER_LINEAR),0,255)/255
+from functools import lru_cache
+@lru_cache(8)
+def title(t):
+    # 움직이지 않는 제목(꿈틀거림은 "그냥 꿈틀거리지 않게 해"로 뺌)
+    g=Image.new('L',(1920,TH));ImageDraw.Draw(g).text((960,TH/2),t,font=TF,fill=255,anchor='mm')
+    return np.asarray(g).astype(np.float32)/255
 def blend(p,a,v,x=0,y=0):
     h,w=a.shape;r=p[y:y+h,x:x+w];q=r.astype(np.float32);r[:]=np.clip(q+(v-q)*a+.5,0,255).astype(np.uint8)
 half=lambda a:cv2.resize(a,(a.shape[1]//2,a.shape[0]//2),interpolation=cv2.INTER_AREA)
@@ -60,7 +50,7 @@ def draw(buf,f):
         k=f-a0;e=min(1,(k+1)/IN,(b0-f)/OUT);dm=DIM*e
         lut=lambda c:np.clip(c+(np.arange(256)-c)*(1-dm)+.5,0,255).astype(np.uint8)
         Y[:]=lut(16)[Y];U[:]=lut(128)[U];V[:]=lut(128)[V]
-        m=title(t,k)*min(1,(k+1)/4,(b0-f)/OUT);blend(Y,m,235,0,TY);h=half(m);blend(U,h,128,0,TY//2);blend(V,h,128,0,TY//2)
+        m=title(t)*min(1,(k+1)/4,(b0-f)/OUT);blend(Y,m,235,0,TY);h=half(m);blend(U,h,128,0,TY//2);blend(V,h,128,0,TY//2)
     im=now(f)[0];al=im[...,3]/255*(min(1,(f-a0+1)/10) if i==0 else 1)
     blend(Y,al,16+im[...,0]*219/255);h=half(al);blend(U,h,128);blend(V,h,128)
     return b.tobytes()
