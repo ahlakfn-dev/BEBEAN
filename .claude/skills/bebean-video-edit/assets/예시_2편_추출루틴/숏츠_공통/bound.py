@@ -1,7 +1,7 @@
 import sys,glob,subprocess as sp
 from engine import *
 from concurrent.futures import ThreadPoolExecutor
-k=int(sys.argv[1]);s=Ep(k);f=sorted(glob.glob(R+f'완성/숏츠{k:02d}_*.mp4'))[-1]
+k=int(sys.argv[1]);s=Ep(k);f=sorted(glob.glob(R+f'완성/숏츠{s.no}_*.mp4'))[-1]
 b=sp.run(['ffmpeg','-v','error','-i',f,'-vf','scale=135:240:flags=area','-f','rawvideo','-pix_fmt','gray','-'],capture_output=True).stdout
 x=np.frombuffer(b,np.uint8).reshape(-1,240,135)[:,8:108].astype(np.int16);d=np.r_[0,[np.abs(x[i]-x[i-1]).mean() for i in range(1,len(x))]];pv=None
 for n in range(len(x)):

@@ -1,7 +1,7 @@
 # 조각 합치기 + 소리 붙이기 + 검사(프레임 수, 자막 규칙, 얼굴 겹침, 멈춘 그림, 번쩍 프레임, 2초 모음 그림)
 import sys,glob,subprocess as sp
 from engine import *
-k=int(sys.argv[1]);ver={13:'v2_도입부확대효과음'}.get(k,'v1');s=Ep(k);out=R+f'완성/숏츠{k:02d}_{s.name}_{ver}.mp4'
+k=int(sys.argv[1]);ver={13:'v2_도입부확대효과음',1:'v2_끝말까지',5:'v2_저울그림',14:'v2_그림크게'}.get(k,'v1');s=Ep(k);out=R+f'완성/숏츠{s.no}_{s.name}_{ver}.mp4'
 fs=sorted(glob.glob(S+f'sh/part/{k}_*.mp4'));open(s.D+'l.txt','w').write(''.join(f"file '{f}'\n" for f in fs))
 if '검사만' not in sys.argv:
     assert not os.path.exists(out),'같은 이름이 이미 있음';sp.run(['ffmpeg','-v','error','-f','concat','-safe','0','-i',s.D+'l.txt','-i',s.D+'mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',out],check=True)

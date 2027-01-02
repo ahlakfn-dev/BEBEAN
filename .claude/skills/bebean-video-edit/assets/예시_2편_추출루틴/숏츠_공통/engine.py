@@ -17,7 +17,7 @@ def quiet(t,w=.1):  # 그 둘레에서 가장 조용한 프레임으로 옮긴�
     v,sr=voice();fs=range(round((t-w)*30),round((t+w)*30)+1);h=int(.012*sr);e=[float((v[max(0,f*1600-h):f*1600+h]**2).mean()) for f in fs];i=min(range(len(e)),key=lambda i:(round(10*np.log10(e[i]+1e-9)/3),abs(fs[i]/30-t)));return fs[i],10*np.log10(e[i]+1e-9)
 class Ep:
     def __init__(s,k):
-        s.k=k;e=E[k];s.name=e['name'];s.D=S+f'sh/{k}/';os.makedirs(s.D,exist_ok=True);s.SEG=[];s.q=[]
+        s.k=k;e=E[k];s.no=e.get('no',f'{k:02d}');s.name=e['name'];s.D=S+f'sh/{k}/';os.makedirs(s.D,exist_ok=True);s.SEG=[];s.q=[]
         for a,b in e['SEG']:
             fa,qa=quiet(a);fb,qb=quiet(b);s.SEG.append((fa,fb));s.q+=[(a,round(fa/30-a,2),round(qa)),(b,round(fb/30-b,2),round(qb))]
         s.T=[f for a,b in s.SEG for f in range(a,b)];s.N=len(s.T);s.P=e.get('P',[])
@@ -117,6 +117,9 @@ class Ep:
         else:
             o=np.zeros((1920,1080,3),np.uint8);o[:900]=s.crop(im,*v[3:6],1080,900)
             o[900:]=cv2.imread(s.D+f'pan/{n}.jpg') if k=='split' else s.crop(im,*v[6:9],1080,1020);o[896:904]=20
+        if s.k==5 and k=='split':  # 촬영 화면의 저울 숫자를 펴서 그림 저울에 얹는다(숫자를 지어내지 않게)
+            A=cv2.getAffineTransform(np.float32([[1862.5,1275],[2044.5,1195],[1877.5,1317]]),np.float32([[0,0],[430,0],[0,91]]));z=cv2.warpAffine(im,A,(430,91),flags=cv2.INTER_CUBIC)[...,0].astype(float)
+            m=np.clip((z-165)/60,0,1)[...,None]*min(1,(n-s.first[0])/10);r=o[1540:1631,97:527];r[:]=(r*(1-m)+np.array([255,227,143.])*m).round()
         q=s.sub(n)
         if q is not None:
             h,w=q.shape[:2];x=540-w//2;y=SY-h//2;a=q[...,3:]/255.;o[y:y+h,x:x+w]=(o[y:y+h,x:x+w]*(1-a)+q[...,2::-1]*a).round()

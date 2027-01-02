@@ -45,7 +45,7 @@ def run(k):
     s=Ep(k);V,_=voice();o=[]
     for i,(a,b) in enumerate(s.SEG):
         x=V[a*1600:b*1600].copy();x=x if x.shape[1]==2 else np.repeat(x,2,1);f=np.linspace(0,1,480)[:,None];x[:480]*=f;x[-480:]*=f[::-1];o.append(x)
-    v=np.concatenate(o);assert len(v)==s.N*1600;v*=10**((-14-pl.Meter(SR).integrated_loudness(v))/20);L=len(v);tr=np.zeros_like(v);ZT=np.zeros_like(v);cnt=Counter({x:k for x in LV});zc=k;rows=[]
+    v=np.concatenate(o);assert len(v)==s.N*1600;v*=10**((-14-pl.Meter(SR).integrated_loudness(v))/20);L=len(v);tr=np.zeros_like(v);ZT=np.zeros_like(v);cnt=Counter({x:k for x in LV});zc=E[k].get("zc",k);rows=[]
     for t,kd,w in cues(s):
         if kd=='zoom':
             q='zoom'+'AB'[zc%2];fs=sorted(glob.glob(D2+q+'_*.wav'));f=fs[zc//2%len(fs)];zc+=1
