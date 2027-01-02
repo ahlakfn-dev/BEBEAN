@@ -1,7 +1,7 @@
 # qc.py 영상 : 프레임 한 번 훑어 검사(4토막 동시). 확대 순간 맞음·번쩍임·2초 모음
 import sys,subprocess,numpy as np,cv2,json
 from concurrent.futures import ThreadPoolExecutor
-sys.path[:0]=['작업/05_확대','작업/06_진행순서'];import zooms as z,order
+sys.path[:0]=['작업/05_확대','작업/06_진행순서'];import zooms as z,order,render
 V=sys.argv[1];W=z.build();N=z.NF;w,h=320,180
 cuts=set(z.CUT)|{q['fa'] for q in z.Z}|{q['fb'] for q in z.Z}
 def rd(f,a,n):
@@ -20,9 +20,9 @@ def zs(q):
     f=q['fa']+min(40,(q['fb']-q['fa'])//2);p=rd(V,f,1);y=np.frombuffer(p.stdout.read(w*h),np.uint8).reshape(h,w).astype(np.float32)
     p=subprocess.run(['ffmpeg','-nostdin','-v','error','-threads','1','-ss',f'{(f-1)/30-.004:.5f}','-i','작업/05_확대/바탕_1080p.mp4','-frames:v','3','-f','rawvideo','-pix_fmt','gray','-'],capture_output=True).stdout;l,t,s=W[f];e=[]
     for k in range(3):
-        b=np.frombuffer(p,np.uint8)[k*1920*1080:(k+1)*1920*1080].reshape(1080,1920);c=b[int(t*1080):int((t+s)*1080),int(l*1920):int((l+s)*1920)];c=cv2.resize(c,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32);e.append(round(float(abs(c-y)[20:150].mean()),2))
+        b=np.frombuffer(p,np.uint8)[k*1920*1080:(k+1)*1920*1080].reshape(1080,1920);c=cv2.resize(render.warp(b,W[f],1920,1080),(w,h),interpolation=cv2.INTER_AREA).astype(np.float32);e.append(round(float(abs(c-y)[20:150].mean()),2))
     return q['no'],e
 with ThreadPoolExecutor(4) as x:
-    F=sum(x.map(part,range(4)),[]);Z=list(x.map(zs,z.Z))
+    F=[] if 'zoom' in sys.argv else sum(x.map(part,range(4)),[]);Z=list(x.map(zs,z.Z))
 print('한 프레임만 번쩍',[(round(f/30,2),f in cuts or f+1 in cuts,a,b) for f,a,b in F])
 print('확대 순간 어긋남',[(n,e) for n,e in Z if e[1]>min(e)+.05],'최대 차이',max(e[1] for _,e in Z))
