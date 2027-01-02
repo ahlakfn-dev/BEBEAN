@@ -4,7 +4,7 @@ import numpy as np,soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 V,A,OUT=sys.argv[1:4];R='/home/user/BEBEAN/';SP,E=int(sys.argv[4]),35698;G=1.;SR=48000   # G: 섞을 때 쓴 전체 크기(목소리와 효과음 비율 유지)
 B={0,SP,E};n=0
-for a,b in json.load(open(R+'작업/02_컷/cuts_확정_v2.json')):n+=round((b-a)*30);B.add(n)
+for _,a,b in json.load(open(R+'작업/02_컷/cuts_확정_v2.json')):n+=round((b-a)*30);B.add(n)
 B=sorted(B);assert max(B)==E
 v,_=sf.read(A,dtype='float32');v=v if v.ndim==2 else np.stack([v,v],1);v*=G
 e,_=sf.read(R+'작업/07_효과음/효과음트랙.wav',dtype='float32')
@@ -25,5 +25,5 @@ def run(j):
     a,b,o=j;w=o+'.wav';sf.write(w,v[a*1600:b*1600],SR,subtype='PCM_16')
     subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{max(0,a/30-.004):.5f}','-i',V,'-i',w,'-map','0:v','-map','1:a','-frames:v',str(b-a),'-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','3600k','-bufsize','7200k','-threads','2','-r','30','-c:a','aac','-b:a','192k','-movflags','+faststart',o],check=True);os.remove(w)
     m=int(subprocess.run(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets','-of','csv=p=0',o],capture_output=True,text=True).stdout.strip().strip(','));return m-(b-a),(b-a)/30
-with ThreadPoolExecutor(3) as x:r=list(x.map(run,J))
+with ThreadPoolExecutor(4) as x:r=list(x.map(run,J))
 print(len(J),'조각, 프레임 수가 다른 조각',sum(d!=0 for d,_ in r),'가장 짧은/긴 조각 초',round(min(l for _,l in r),2),round(max(l for _,l in r),2),'합계 프레임',sum(b-a for a,b,_ in J))
