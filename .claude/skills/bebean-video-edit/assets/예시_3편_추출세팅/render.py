@@ -26,9 +26,11 @@ def frames(x,y):
                 if p:p.stdout.close();p.wait()
                 c=max(i for i in range(len(C)) if z.CUT[i]<=f);g=f
                 while g<min(z.CUT[c+1],y) and g in W:g+=1
-                left=g-f;o=f-z.CUT[c];k=shift(c) if o else 0
+                left=g-f;o=f-z.CUT[c];k=shift(c);dup=k and not o;k=0 if dup else k
                 p=rd(['-threads','2','-ss',f'{C[c][1]:.5f}','-i',R+'원본/'+SRC[C[c][0]],'-vf',f'fps=30,trim=start_frame={o-k}:end_frame={o-k+left},setpts=PTS-STARTPTS','-frames:v',str(left)])
-            q=p.stdout.read(N*4);assert len(q)==N*4,('4k',f);left-=1;yield f,zoomf(q,W[f])
+            if dup!=2:q=p.stdout.read(N*4)
+            dup=2 if dup==1 else 0
+            assert len(q)==N*4,('4k',f);left-=1;yield f,zoomf(q,W[f])
         else:yield f,b
 if __name__=='__main__':
     x,y,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];NS=bool(os.environ.get('NOSUB'))
