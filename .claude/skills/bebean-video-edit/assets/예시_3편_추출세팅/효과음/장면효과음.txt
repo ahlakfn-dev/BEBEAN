@@ -1,0 +1,42 @@
+four|12.25 card 네 가지 카드;12.6 beans 원두가 담김;13.5 coffee 커피가 떨어짐;14.5 tag 초시계;15.5 dial 분쇄도 눈금;20.5 pop 도징량 강조;24.7 tag 분쇄도 강조
+drip1|68.75 card 미리 끄는 이유;76.3 tag 36g 글자;81.7 click 추출 버튼 끔;83.5 coffee 남은 줄기
+num1|97.85 card 첫 번째 추출;98.8 pop 19g;101.1 tag 38g;103.1 pop 42초;106.9 tag 7.4
+fix|111.25 card 정할 수 있어요;117.9 beans 가루가 담김;119.2 tag 딱 20g;120.3 coffee 커피가 떨어짐;121.8 pop 딱 40g;123.3 dial 눈금이 왔다 갔다;125 tag 몇에 맞추지
+four4|141.55 card 눈금 네 개;145.4 press 메저 메이저 2.5;152.4 dial 메저 코니 7.4;155.1 click 메저 일렉트릭 2.5;160.3 dial 안핌 7.1
+zero|162.1 card 같은 숫자 다른 굵기;169.6 scrape 날 틈이 벌어짐;173.2 tag 똑같이 7.5;175 pop 곱게·굵게
+dial|186.55 card 메시 조절;188.2 dial 눈금을 돌림;194.7 swish 제목이 바뀜
+zone|207.75 card 추출 시간;210.9 swish 알맞은 시간 칸;212.8 coffee 컵이 참;215.2 tag 먹을 만한 맛;220.2 swish 제목이 바뀜;224 pop 눈금이 나옴;228.2 swish 너무 짧음;231.4 dial 곱게 돌림;236.2 swish 너무 긺;238.4 dial 굵게 돌림
+num0|253.45 card 비빈 레시피;254.8 pop 19g;256 tag 38g;257.6 pop 27초
+where|268.65 card 알아보는 곳;269.5 swish 상세페이지;270.9 press 전화;273.5 card 봉투;275.3 tag 정보 없음
+detach|280.55 card 바스켓을 빼 보면;286.9 lock 바스켓이 빠짐;290.5 tag 옆면 숫자
+bask|298.1 card IMS 바스켓;304.57 set 24.5 바스켓;306 pop 28.5 바스켓;309.27 beans 원두가 차오름;311.17 tag mm 글자
+pm|317.05 card 권장량;320.9 scrape 1g 덜어냄;322.5 beans 0.5g 더함;328.2 tag 권장량부터 시작
+meas|344.45 card 용량 재는 법;346.9 tag 넘치게 담기;355.25 hit 톡톡 침;356.1 press 톡톡 침;356.8 hit 톡톡 침;363.3 scrape 일자로 깎음;369.8 press 저울에 올림;372.3 tag 용량 약 20g
+twice|388.35 card 두 배;391.3 pop × 2;391.7 coffee 커피가 떨어짐
+prog|402.75 card 버튼 세 개;404.6 coffee 프리 버튼 커피;406.5 tag 끌 때까지;408.6 click 자동 버튼;409.7 pop 정한 양에서 멈춤;411.7 swish 수도꼭지;413.9 water 물이 나옴
+drip2|428.35 card 미리 끄기;430.3 tag 38g에서;431.9 click 추출 버튼 끔
+num2|442.95 card 지금 레시피;445 tag 40g;447.1 pop 35초;448.3 tag 8.4
+taste|466.2 card 너무 진할 때;467.57 pop 진함;473.3 tag 쓴맛 탄맛;478.6 swish 25초쯤으로;481 pop 맛있을 때;484.4 swish 너무 연할 때;486.6 tag 연함;488.1 beans 가루 더;489.3 scrape 더 곱게
+ameri|504.75 card 맛볼 아메리카노;505 water 물을 부음;507.4 ice 얼음;512.8 coffee 에스프레소를 부음
+lower|542.55 card 더 연하게;545.3 swish 35초에서 25초;549 dial 눈금을 돌림
+fork|587.25 card 레시피대로 나와도;589.2 tag 먼저 한 모금;591.9 swish 그대로;593.7 dial 조금 바꾸기
+size|614.05 card 가루의 지름;616.6 swish 지름 자;619.3 dial 곱게 돌림;621.5 tag 지름 작아짐;625.2 dial 굵게 돌림;628.8 pop 지름 커짐
+puck|634.65 card 물이 지나가는 속도;638.1 water 고운 가루에 물;644.5 tag 빽빽해서;650.8 pop 오래 걸림;660.7 water 굵은 가루에 물;662.3 coffee 커피가 빨리 나옴;664.8 tag 틈으로 쉽게;669.8 pop 빨리 끝남
+color|671.95 card 분쇄도가 바꾸는 것;673.9 swish 굵음 쪽으로;675.7 tag 시간 짧아짐;678.9 swish 고움 쪽으로;685.8 pop 진함;687.7 swish 굵음 쪽으로
+step|702.65 card 크게 움직이기;707 dial 0.1 돌림;713.5 swish 되돌림;716.4 dial 0.5 돌림;718 pop 8.9
+chamber|726.35 card 챔버;727.4 tag 챔버 글자;730.3 pop 남은 가루;733.9 beans 가루가 밀려 나옴;737.2 tag 새 가루
+cone|742.35 card 날 모양;747 beans 20g 빼냄;759.2 tag 챔버가 커요;760.4 beans 40g 빼냄;769 swish 코니컬로 돌아옴
+pred|801.45 card 얼마나 빨라질까;803 dial 8.4에서 8.9;806.3 tag 약 10초
+two|819.8 card 분쇄도만 바꿈;823.6 pop 35초;825 coffee 8.9 커피;827.3 pop 23~24초;828.8 tag 이유 글자
+aroma|850.02 card 안 보이던 맛;851.27 tag 고소함;855.8 water 맑아짐;858.37 pop 초콜릿;863.17 tag 산미;865.1 stir 다시 진해짐;867.1 swish 다시 맑아짐;869.7 tag 단맛
+num3|907.65 card 이 값으로 고정;908.3 pop 20g;909.7 tag 40g;912.8 pop 23~24초;914.6 tag 8.9
+set|918.35 card 고정할 두 가지;918.9 beans 그라인더;922.1 click 머신 버튼
+btns|935.05 card 그라인더 버튼;942 click 1번 6초;945.2 press 2번 9.1초;948 click 3번 9초
+g1|973.05 card 분쇄 시간 그림;973.9 pop 17.4g
+g2|1001.45 card 분쇄 시간 그림;1002.1 tag 20.5g;1005.8 pop 6.15초
+blink|1024.85 card 저장 모드;1025.9 press 길게 누름;1029.3 tag 모두 깜빡;1032.5 pop dose 글자
+store|1051.65 card 1번에 저장;1053.1 coffee 커피가 나옴
+store2|1072.25 card 40g에 멈춤;1074 tag 누를 때마다 40g;1080.1 click 한 번 더 눌러 저장
+verify|1085.05 card 마지막 점검;1085.5 beans 원두가 담김;1087.6 tag 20g 확인;1089 coffee 커피가 나옴;1091.6 pop 40g 확인
+check|1136.05 card 이 사이면 성공;1137.6 swish 알맞은 칸;1147.1 coffee 컵이 참;1149.6 pop 40g 23초
+recap|1158.75 card 바스켓 크기;1160.3 scrape 높이 자;1162 card 두 배;1165.4 pop × 2;1168.5 beans 원두 20g;1169.9 coffee 커피 40g;1172 card 20초에서 35초;1174.2 swish 바늘이 움직임;1181.2 dial 분쇄도로 맞춤;1185.6 card 맛있으면 그대로;1189.3 tag 37초여도;1197.6 card 꼭 먹어 보기;1203.5 set 한 모금;1206.3 tag 손님에게

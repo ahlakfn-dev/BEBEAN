@@ -5,7 +5,7 @@ R='/home/user/BEBEAN/';sys.path[:0]=[R+'작업/05_확대',R+'작업/06_진행순
 import zooms as z,order
 cv2.setNumThreads(1);S='/tmp/claude-0/s/702362075120/scratchpad/';M=R+'작업/05_확대/바탕_1080p.mp4'
 SRC={'11':'DJI_20270102105205_0011_D.MP4','13':'DJI_20270102111135_0013_D.MP4','14':'DJI_20270102114928_0014_D.MP4'}
-C=json.load(open(R+'작업/02_컷/cuts_확정_v1.json'));W=z.build();side=dict(l.split() for l in open(R+'작업/03_그래픽/자리.txt'))
+C=json.load(open(R+'작업/02_컷/cuts_확정_v2.json'));W=z.build();side=dict(l.split() for l in open(R+'작업/03_그래픽/자리.txt'))
 def rd(cmd):return subprocess.Popen(['ffmpeg','-nostdin','-v','error']+cmd+['-an','-f','rawvideo','-pix_fmt','yuv420p','-'],stdout=subprocess.PIPE,bufsize=1<<24)
 def warp(p,win,w,h):
     H,V=p.shape;l,t,s=win;k=V*s/w;kh=H*s/h

@@ -8,7 +8,7 @@ try:from burn import C,strip
 except Exception:C=[]
 S='/tmp/claude-0/s/702362075120/scratchpad/';W=z.build();side=dict(l.split() for l in open(R+'작업/03_그래픽/자리.txt'));o=[]
 for t in map(float,sys.argv[2:]):
-    f=round(t*30);b=subprocess.run(['ffmpeg','-v','error','-ss',f'{max(0,f/30-.004):.4f}','-i',R+'완성/추출세팅_v1_컷만.mp4','-frames:v','1','-vf','scale=1920:1080','-f','rawvideo','-pix_fmt','yuv420p','-'],capture_output=True).stdout
+    f=round(t*30);b=subprocess.run(['ffmpeg','-v','error','-ss',f'{max(0,f/30-.004):.4f}','-i',R+'작업/05_확대/바탕_1080p.mp4','-frames:v','1','-vf','scale=1920:1080','-f','rawvideo','-pix_fmt','yuv420p','-'],capture_output=True).stdout
     if f in W:
         import cv2;a=np.frombuffer(b,np.uint8).reshape(1620,1920);im=cv2.cvtColor(a,cv2.COLOR_YUV2BGR_I420);l,tt,w=W[f];im=cv2.resize(im[int(tt*1080):int((tt+w)*1080),int(l*1920):int((l+w)*1920)],(1920,1080));b=cv2.cvtColor(im,cv2.COLOR_BGR2YUV_I420).tobytes()
     b=order.draw(b,f);p=subprocess.run(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','yuv420p','-s','1920x1080','-i','-','-f','rawvideo','-pix_fmt','rgb24','-'],input=b,capture_output=True).stdout

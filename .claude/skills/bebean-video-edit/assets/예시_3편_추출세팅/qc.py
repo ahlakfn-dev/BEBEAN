@@ -2,7 +2,7 @@
 import sys,subprocess,numpy as np,cv2,json
 from concurrent.futures import ThreadPoolExecutor
 sys.path[:0]=['작업/05_확대','작업/06_진행순서'];import zooms as z,order
-V=sys.argv[1];W=z.build();N=36259;w,h=320,180
+V=sys.argv[1];W=z.build();N=z.NF;w,h=320,180
 cuts=set(z.CUT)|{q['fa'] for q in z.Z}|{q['fb'] for q in z.Z}
 def rd(f,a,n):
     p=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-threads','1','-ss',f'{max(0,a/30-.004):.5f}','-i',f,'-frames:v',str(n),'-vf',f'scale={w}:{h}:flags=area','-f','rawvideo','-pix_fmt','gray','-'],stdout=subprocess.PIPE)
