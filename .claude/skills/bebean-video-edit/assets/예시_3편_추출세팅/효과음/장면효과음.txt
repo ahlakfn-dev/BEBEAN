@@ -38,5 +38,5 @@ blink|1024.85 card 저장 모드;1025.9 press 길게 누름;1029.3 tag 모두 �
 store|1051.65 card 1번에 저장;1053.1 coffee 커피가 나옴
 store2|1072.25 card 40g에 멈춤;1074 tag 누를 때마다 40g;1080.1 click 한 번 더 눌러 저장
 verify|1085.05 card 마지막 점검;1085.5 beans 원두가 담김;1087.6 tag 20g 확인;1089 coffee 커피가 나옴;1091.6 pop 40g 확인
-check|1136.05 card 이 사이면 성공;1137.6 swish 알맞은 칸;1147.1 coffee 컵이 참;1149.6 pop 40g 23초
+check|1143.05 card 이 사이면 성공;1143.8 swish 알맞은 칸;1147.1 coffee 컵이 참;1149.6 pop 40g 23초
 recap|1158.75 card 바스켓 크기;1160.3 scrape 높이 자;1162 card 두 배;1165.4 pop × 2;1168.5 beans 원두 20g;1169.9 coffee 커피 40g;1172 card 20초에서 35초;1174.2 swish 바늘이 움직임;1181.2 dial 분쇄도로 맞춤;1185.6 card 맛있으면 그대로;1189.3 tag 37초여도;1197.6 card 꼭 먹어 보기;1203.5 set 한 모금;1206.3 tag 손님에게
